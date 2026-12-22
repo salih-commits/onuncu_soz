@@ -1,0 +1,3793 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#F6F7F9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" id="metaAppleStatus" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Onuncu Söz" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Onuncu Söz — Haşir Bahsi (Envar Neşriyat S:48–93) için mobil öncelikli modern okuyucu ve tıklanabilir mini lügat uygulaması." />
+  <title>Onuncu Söz — Haşir Bahsi | Mobil Okuyucu</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. TASARIM SİSTEMİ & 4 TEMA (AYDINLIK / SICAK / GECE / OLED SİYAH)
+       ===================================================================== */
+    :root,
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #EFF2F6;
+      --surface-pressed: #E5E9F0;
+      --text: #18181B;
+      --text-secondary: #4B5563;
+      --text-muted: #71717A;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --accent: #0F766E;
+      --accent-hover: #0D5E58;
+      --accent-soft: #CCFBF1;
+      --accent-subtle: rgba(15, 118, 110, 0.09);
+      --accent-on: #FFFFFF;
+      --bar-bg: rgba(246, 247, 249, 0.92);
+      --sheet-bg: #FFFFFF;
+      --overlay-bg: rgba(15, 23, 42, 0.48);
+      --mark-bg: rgba(250, 204, 21, 0.35);
+      --mark-text: #18181B;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 -8px 36px rgba(15, 23, 42, 0.16);
+      --badge-done-bg: #DCFCE7;
+      --badge-done-text: #166534;
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --toast-bg: #18181B;
+      --toast-text: #FFFFFF;
+      --hero-grad: linear-gradient(145deg, #0F766E 0%, #115E59 60%, #134E4A 100%);
+    }
+
+    :root[data-theme="warm"] {
+      color-scheme: light;
+      --bg: #F5EFE3;
+      --surface: #FCF8F0;
+      --surface-subtle: #ECE4D4;
+      --surface-pressed: #E2D7C3;
+      --text: #2B2219;
+      --text-secondary: #5D4F3E;
+      --text-muted: #847460;
+      --border: #E4D9C3;
+      --border-strong: #D2C3A7;
+      --accent: #0F766E;
+      --accent-hover: #0C5E58;
+      --accent-soft: #D6EFE9;
+      --accent-subtle: rgba(15, 118, 110, 0.1);
+      --accent-on: #FFFFFF;
+      --bar-bg: rgba(245, 239, 227, 0.93);
+      --sheet-bg: #FCF8F0;
+      --overlay-bg: rgba(43, 34, 25, 0.45);
+      --mark-bg: rgba(217, 119, 6, 0.22);
+      --mark-text: #2B2219;
+      --shadow-sm: 0 1px 2px rgba(43, 34, 25, 0.05);
+      --shadow-md: 0 6px 20px rgba(43, 34, 25, 0.07);
+      --shadow-lg: 0 -8px 36px rgba(43, 34, 25, 0.16);
+      --badge-done-bg: #D9F2DF;
+      --badge-done-text: #166534;
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.1);
+      --toast-bg: #2B2219;
+      --toast-text: #FCF8F0;
+      --hero-grad: linear-gradient(145deg, #115E59 0%, #0F766E 55%, #1F6F5F 100%);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-subtle: #141E30;
+      --surface-pressed: #27354A;
+      --text: #E2E8F0;
+      --text-secondary: #B8C4D4;
+      --text-muted: #8494A9;
+      --border: #2E3D52;
+      --border-strong: #43556E;
+      --accent: #2DD4BF;
+      --accent-hover: #5EEAD4;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --accent-subtle: rgba(45, 212, 191, 0.12);
+      --accent-on: #0B1220;
+      --bar-bg: rgba(15, 23, 42, 0.92);
+      --sheet-bg: #1A2436;
+      --overlay-bg: rgba(2, 6, 23, 0.68);
+      --mark-bg: rgba(45, 212, 191, 0.25);
+      --mark-text: #F8FAFC;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 -10px 40px rgba(0, 0, 0, 0.55);
+      --badge-done-bg: rgba(34, 197, 94, 0.18);
+      --badge-done-text: #86EFAC;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --toast-bg: #F1F5F9;
+      --toast-text: #0F172A;
+      --hero-grad: linear-gradient(145deg, #134E4A 0%, #0F766E 70%, #0D5E58 100%);
+    }
+
+    :root[data-theme="oled"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #121417;
+      --surface-subtle: #0A0C0E;
+      --surface-pressed: #1D2126;
+      --text: #D4D4D8;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --border: #23272E;
+      --border-strong: #323842;
+      --accent: #2DD4BF;
+      --accent-hover: #5EEAD4;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --accent-subtle: rgba(45, 212, 191, 0.1);
+      --accent-on: #04100E;
+      --bar-bg: rgba(0, 0, 0, 0.92);
+      --sheet-bg: #121417;
+      --overlay-bg: rgba(0, 0, 0, 0.78);
+      --mark-bg: rgba(45, 212, 191, 0.22);
+      --mark-text: #F4F4F5;
+      --shadow-sm: none;
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 -10px 40px rgba(0, 0, 0, 0.8);
+      --badge-done-bg: rgba(34, 197, 94, 0.15);
+      --badge-done-text: #86EFAC;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --toast-bg: #E4E4E7;
+      --toast-text: #09090B;
+      --hero-grad: linear-gradient(145deg, #0D3B38 0%, #115E59 100%);
+    }
+
+    /* Safe Area & Layout Sabitleri */
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --topbar-h: 56px;
+      --tabbar-h: 62px;
+      --reader-bottom-h: 62px;
+    }
+
+    /* =====================================================================
+       2. TEMEL STİLLER & MOBİL DOKUNMA ERGONOMİSİ
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      user-select: none;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-left: max(16px, var(--safe-left));
+      padding-right: max(16px, var(--safe-right));
+    }
+
+    /* Animasyonlar */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =====================================================================
+       3. ANA UYGULAMA KABUĞU (TOP BAR + SEKMELER + BOTTOM TAB BAR)
+       ===================================================================== */
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+    .app-topbar-inner {
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.28);
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+    .topbar-icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .topbar-icon-btn.active {
+      color: var(--accent);
+      background: var(--accent-subtle);
+    }
+
+    .theme-chip-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Sekme İçerik Alanı */
+    .app-content {
+      padding-top: 16px;
+      padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 28px);
+    }
+
+    /* Alt Sekme Çubuğu (Thumb Zone) */
+    .bottom-tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--bar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+    .bottom-tabbar-inner {
+      height: var(--tabbar-h);
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      min-height: 48px;
+      position: relative;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+    }
+    .tab-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 2.5px;
+      border-radius: 0 0 999px 999px;
+      background: var(--accent);
+    }
+
+    /* =====================================================================
+       4. ANA SAYFA (HERO KART + İSTATİSTİKLER + BÖLÜM LİSTESİ)
+       ===================================================================== */
+    .hero-card {
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Dairesel İlerleme Göstergesi */
+    .progress-ring {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .progress-ring svg {
+      width: 64px;
+      height: 64px;
+      transform: rotate(-90deg);
+    }
+    .progress-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.22);
+      stroke-width: 5;
+    }
+    .progress-ring-val {
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .progress-ring-label {
+      position: absolute;
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .hero-continue-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: #0F766E;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.14s ease;
+    }
+    .hero-continue-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-width: 0;
+    }
+    .hero-continue-eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.72;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-continue-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .hero-continue-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(15, 118, 110, 0.1);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Hızlı Bilgi Şeridi */
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-tile strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .stat-tile span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+    .section-heading h2 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-heading span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Bölüm Kartları (Mobil: tek sütun, Tablet+: grid) */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .chapters-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .hero-card {
+        padding: 28px;
+      }
+      .hero-title {
+        font-size: 28px;
+      }
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .chapter-card:active {
+      transform: scale(0.985);
+      background: var(--surface-subtle);
+    }
+    @media (hover: hover) {
+      .chapter-card:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-md);
+      }
+    }
+    .chapter-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chapter-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-subtle);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .page-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .done-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--badge-done-bg);
+      color: var(--badge-done-text);
+      white-space: nowrap;
+    }
+    .chapter-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .chapter-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Yatay kaydırılabilir alt başlık hapları */
+    .sub-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-pills::-webkit-scrollbar { display: none; }
+    .sub-pill {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .sub-pill:active {
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .mini-progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .mini-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .chapter-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .read-link {
+      color: var(--accent);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* =====================================================================
+       5. ARAMA & LÜGAT SEKMELERİ (iOS ZOOM ÖNLEME: font-size: 16px)
+       ===================================================================== */
+    .sticky-search-panel {
+      position: sticky;
+      top: calc(var(--topbar-h) + var(--safe-top));
+      z-index: 20;
+      background: var(--bg);
+      padding: 8px 0 10px;
+      margin: -8px 0 8px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 16px; /* iOS Safari auto-zoom önleme */
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-box input::placeholder {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-subtle);
+    }
+    .search-box input[type="search"]::-webkit-search-cancel-button,
+    .search-box input[type="search"]::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .search-box .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+    .search-clear-btn:active {
+      background: var(--surface-subtle);
+    }
+
+    /* Yatay filtre çipleri */
+    .chip-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+
+    .letter-chip {
+      flex-shrink: 0;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+
+    .search-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 16px 2px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-result-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-result-card:active {
+      background: var(--surface-subtle);
+    }
+    .search-result-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .search-result-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .search-result-snippet {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+    .search-result-snippet mark,
+    .search-result-title mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 600;
+    }
+
+    .suggest-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .suggest-chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    /* Lügat Listesi */
+    .glossary-letter-hdr {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin: 12px 0 6px;
+      letter-spacing: 0.04em;
+    }
+    .glossary-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+    }
+    .glossary-item:active {
+      background: var(--surface-subtle);
+    }
+    .glossary-item-word {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .glossary-item-def {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+    .glossary-copy-icon {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    /* =====================================================================
+       6. AYARLAR SEKMESİ & GÖRÜNÜM KONTROLLERİ
+       ===================================================================== */
+    .settings-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .settings-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .theme-swatch {
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-height: 68px;
+      justify-content: center;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .theme-swatch.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .swatch-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .swatch-light { background: #FFFFFF; color: #18181B; }
+    .swatch-warm  { background: #F5EFE3; color: #2B2219; }
+    .swatch-dark  { background: #0F172A; color: #E2E8F0; }
+    .swatch-oled  { background: #000000; color: #D4D4D8; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:first-of-type { padding-top: 2px; }
+    .setting-row:last-of-type { border-bottom: none; padding-bottom: 2px; }
+    .setting-label strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .setting-label span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .seg-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Switch Toggle */
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .switch[aria-checked="true"] {
+      background: var(--accent);
+    }
+    .switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+    }
+
+    /* Yazı Boyutu Kaydırıcı */
+    .font-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .font-step-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .font-slider {
+      flex: 1;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+    .font-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    .font-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    .sample-preview {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.75;
+    }
+    .sample-preview.font-sans {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .danger-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .install-tip {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .install-tip li {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       7. ODAKLI OKUMA EKRANI (READER VIEW)
+       ===================================================================== */
+    #readerView {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Üstte her zaman görünür ince ilerleme çizgisi */
+    .reader-progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 46;
+      background: transparent;
+      pointer-events: none;
+    }
+    .reader-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    .reader-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 38;
+      background: var(--bar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reader-topbar.chrome-hidden {
+      transform: translateY(-100%);
+    }
+    .reader-topbar-inner {
+      height: var(--topbar-h);
+      max-width: 780px;
+      margin: 0 auto;
+      padding-left: max(8px, var(--safe-left));
+      padding-right: max(8px, var(--safe-right));
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      gap: 6px;
+    }
+    .reader-top-center {
+      text-align: center;
+      min-width: 0;
+    }
+    .reader-top-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .reader-top-meta {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Alt başlık yatay atlama çubuğu */
+    .sub-nav-wrap {
+      margin: 0 calc(-1 * max(18px, var(--safe-left))) 20px;
+      padding: 0 max(18px, var(--safe-left));
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .sub-nav-wrap::-webkit-scrollbar { display: none; }
+    .sub-nav-strip {
+      display: inline-flex;
+      gap: 7px;
+      padding: 2px 0 4px;
+    }
+    .sub-nav-btn {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .sub-nav-btn.active {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Okuma Metni Konteyneri */
+    .reader-main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding-top: calc(var(--topbar-h) + var(--safe-top) + 18px);
+      padding-bottom: calc(var(--reader-bottom-h) + var(--safe-bottom) + 40px);
+      padding-left: max(18px, var(--safe-left));
+      padding-right: max(18px, var(--safe-right));
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .reader-header {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .reader-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .reader-header h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(24px, 6.2vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+    .reader-header p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Metin Tipografisi */
+    .reading-body {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+    .reading-body.font-sans {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .reading-body.lh-compact { line-height: 1.62; }
+    .reading-body.lh-normal  { line-height: 1.85; }
+    .reading-body.lh-spacious { line-height: 2.1; }
+    .reading-body.align-justify p {
+      text-align: justify;
+      text-align-last: left;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    .reading-body p {
+      margin-bottom: 1.25em;
+    }
+    .reading-body h3 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.05em;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 1.8em 0 0.65em;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: calc(var(--topbar-h) + var(--safe-top) + 18px);
+      letter-spacing: -0.01em;
+    }
+    .arabic-block {
+      font-family: 'Amiri', 'Traditional Arabic', 'Geeza Pro', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: center;
+      font-size: clamp(1.22em, 4.8vw, 1.5em);
+      line-height: 2.15;
+      color: var(--accent);
+      background: var(--accent-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin: 20px 0;
+    }
+    .page-marker {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin: 22px 0 10px;
+    }
+    .quote-card {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: 0 14px 14px 0;
+      margin: 20px 0;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Tıklanabilir Lügat Kelimeleri */
+    .dict-enabled .dict-word {
+      border-bottom: 1.5px dotted var(--accent);
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 0 1px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .dict-enabled .dict-word:active,
+    .dict-enabled .dict-word.selected {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .search-flash {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      border-radius: 4px;
+      padding: 1px 2px;
+    }
+
+    /* Bölüm Sonu Tamamlama & Önceki/Sonraki */
+    .complete-card {
+      margin-top: 34px;
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .complete-card strong { font-size: 15px; display: block; }
+    .complete-card span { font-size: 12.5px; color: var(--text-muted); }
+    .complete-toggle-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .complete-toggle-btn.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+
+    .reader-footer-nav {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .nav-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 70px;
+      justify-content: center;
+    }
+    .nav-card.next { text-align: right; }
+    .nav-card:disabled { opacity: 0.42; cursor: not-allowed; }
+    .nav-card span { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .nav-card strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .swipe-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* Okuyucu Alt Araç Çubuğu */
+    .reader-bottombar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 38;
+      background: var(--bar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reader-bottombar.chrome-hidden {
+      transform: translateY(100%);
+    }
+    .reader-bottombar-inner {
+      height: var(--reader-bottom-h);
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .rbar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .rbar-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .rbar-btn svg { width: 20px; height: 20px; }
+    .rbar-aa {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    /* =====================================================================
+       8. BOTTOM SHEET'LER (BÖLÜMLER, LÜGAT, Aa AYARLAR, KELİME KARTI, ONAY)
+       ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      max-width: 620px;
+      margin: 0 auto;
+      max-height: 86dvh;
+      background: var(--sheet-bg);
+      border-radius: 24px 24px 0 0;
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+    .sheet.open {
+      transform: translateY(0);
+    }
+    .sheet-handle-zone {
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+    .sheet-header {
+      padding: 8px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sheet-header h3 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sheet-header small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .sheet-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 20px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* TOC Öğeleri */
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .toc-item.active {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .toc-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .toc-item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .toc-item-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Kelime Anlamı Popover Sheet */
+    .word-sheet-meaning {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .word-sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sheet-action-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sheet-action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px);
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .toast-action {
+      color: #2DD4BF;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    :root[data-theme="dark"] .toast-action,
+    :root[data-theme="oled"] .toast-action {
+      color: #0F766E;
+    }
+
+    @media (min-width: 760px) {
+      .sheet {
+        border-radius: 22px;
+        bottom: 20px;
+        border: 1px solid var(--border);
+      }
+      .reader-footer-nav { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       A. ANA UYGULAMA (ANA SAYFA / ARA / LÜGAT / AYARLAR)
+       ===================================================================== -->
+  <div id="appShell">
+    <header class="app-topbar">
+      <div class="container app-topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">10</div>
+          <div class="brand-text">
+            <div class="brand-title" id="shellTopTitle">Onuncu Söz</div>
+            <div class="brand-sub" id="shellTopSub">Haşir Bahsi • Envar Neşriyat</div>
+          </div>
+        </div>
+        <button class="theme-chip-btn" id="quickThemeBtn" aria-label="Temayı değiştir">
+          <span id="quickThemeIcon">☀️</span>
+          <span id="quickThemeLabel">Aydınlık</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container app-content">
+      <!-- SEKME 1: ANA SAYFA -->
+      <section id="tab-home" class="animate-in">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div style="min-width: 0;">
+              <div class="hero-eyebrow">Sözler • S:48 – S:93</div>
+              <h1 class="hero-title">Haşir Bahsi</h1>
+              <p class="hero-sub" id="heroProgressSub">0 / 6 bölüm tamamlandı</p>
+            </div>
+            <div class="progress-ring" aria-label="Okuma ilerlemesi">
+              <svg viewBox="0 0 64 64">
+                <circle class="progress-ring-bg" cx="32" cy="32" r="26"></circle>
+                <circle class="progress-ring-val" id="progressRingVal" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+              </svg>
+              <span class="progress-ring-label" id="progressRingText">0%</span>
+            </div>
+          </div>
+
+          <button class="hero-continue-btn" id="continueBtn">
+            <div class="hero-continue-left">
+              <span class="hero-continue-eyebrow" id="continueEyebrow">Okumaya Başla</span>
+              <span class="hero-continue-title" id="continueTitle">1. Giriş & İhtar</span>
+            </div>
+            <span class="hero-continue-arrow" aria-hidden="true">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat-tile">
+            <strong id="statChapters">6 Bölüm</strong>
+            <span>Tam Metin</span>
+          </div>
+          <div class="stat-tile">
+            <strong id="statReadTime">27 dk</strong>
+            <span>Kalan Süre</span>
+          </div>
+          <div class="stat-tile">
+            <strong id="statDictCount">128</strong>
+            <span>Lügat Kelimesi</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Ana Başlıklar</h2>
+          <span>Orijinal Sayfa Düzeni</span>
+        </div>
+        <div class="chapters-grid" id="chaptersGrid"></div>
+      </section>
+
+      <!-- SEKME 2: ARA -->
+      <section id="tab-search" class="hidden">
+        <div class="sticky-search-panel">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Başlık, metin, sayfa veya kelime ara..." autocomplete="off" enterkeyhint="search" />
+            <button class="search-clear-btn hidden" id="globalSearchClear" aria-label="Aramayı temizle">✕</button>
+          </div>
+          <div class="chip-strip" id="searchFilterStrip">
+            <button class="filter-chip active" data-sfilter="all">Tümü</button>
+            <button class="filter-chip" data-sfilter="chapters">Bölümler</button>
+            <button class="filter-chip" data-sfilter="content">Metin İçi</button>
+            <button class="filter-chip" data-sfilter="dict">Lügat</button>
+          </div>
+        </div>
+        <div id="globalSearchResults"></div>
+      </section>
+
+      <!-- SEKME 3: LÜGAT -->
+      <section id="tab-glossary" class="hidden">
+        <div class="sticky-search-panel">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+            <input type="search" id="tabGlossaryInput" placeholder="Kelime veya anlam ara..." autocomplete="off" enterkeyhint="search" />
+            <button class="search-clear-btn hidden" id="tabGlossaryClear" aria-label="Aramayı temizle">✕</button>
+          </div>
+          <div class="chip-strip" id="letterFilterStrip"></div>
+        </div>
+        <div id="tabGlossaryList"></div>
+      </section>
+
+      <!-- SEKME 4: AYARLAR -->
+      <section id="tab-settings" class="hidden">
+        <div class="settings-group">
+          <div class="settings-group-title">Tema</div>
+          <div class="theme-grid" id="settingsThemeGrid"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Okuma Tipografisi</div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Yazı Tipi</strong>
+              <span>Okuma metni karakteri</span>
+            </div>
+            <div class="segmented" id="settingsFontFamilySeg">
+              <button class="seg-btn" data-val="serif">Serif</button>
+              <button class="seg-btn" data-val="sans">Sans</button>
+            </div>
+          </div>
+
+          <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="setting-label">
+                <strong>Yazı Boyutu</strong>
+              </div>
+              <span class="page-badge" id="settingsFontSizeLabel">18 px</span>
+            </div>
+            <div class="font-slider-wrap">
+              <button class="font-step-btn" id="settingsFontDec" aria-label="Yazıyı küçült">A−</button>
+              <input type="range" min="15" max="28" step="1" class="font-slider" id="settingsFontSlider" aria-label="Yazı boyutu kaydırıcı" />
+              <button class="font-step-btn" id="settingsFontInc" aria-label="Yazıyı büyüt">A+</button>
+            </div>
+            <div class="sample-preview" id="settingsFontPreview">
+              Bir köy muhtarsız olmaz. Bir iğne ustasız olmaz, sahipsiz olamaz. Bir harf kâtipsiz olamaz...
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Satır Aralığı</strong>
+              <span>Metin ferahlığı</span>
+            </div>
+            <div class="segmented" id="settingsLineHeightSeg">
+              <button class="seg-btn" data-val="compact">Sıkı</button>
+              <button class="seg-btn" data-val="normal">Orta</button>
+              <button class="seg-btn" data-val="spacious">Ferah</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Hizalama</strong>
+              <span>Paragraf düzeni</span>
+            </div>
+            <div class="segmented" id="settingsAlignSeg">
+              <button class="seg-btn" data-val="left">Sola</button>
+              <button class="seg-btn" data-val="justify">İki Yana</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Deneyim</div>
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Lügat Vurgusu</strong>
+              <span>Kelimelere dokunarak anlamını gör</span>
+            </div>
+            <button class="switch" id="settingsDictSwitch" role="switch" aria-checked="true" aria-label="Lügat vurgusu"></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Otomatik Gizle</strong>
+              <span>Okurken üst ve alt çubuğu gizle</span>
+            </div>
+            <button class="switch" id="settingsAutoHideSwitch" role="switch" aria-checked="true" aria-label="Araç çubuğunu otomatik gizle"></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Kaydırarak Geçiş</strong>
+              <span>Sağa/sola kaydırarak bölüm değiştir</span>
+            </div>
+            <button class="switch" id="settingsSwipeSwitch" role="switch" aria-checked="true" aria-label="Kaydırarak bölüm geçişi"></button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Uygulamayı Yükle (PWA)</div>
+          <button class="sheet-action-btn primary hidden" id="pwaInstallBtn" style="width: 100%; margin-bottom: 12px;">
+            Ana Ekrana Uygulama Olarak Yükle
+          </button>
+          <p id="pwaInstalledNote" class="hidden" style="font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 10px;">
+            ✓ Uygulama cihazınıza kurulu (tam ekran modunda).
+          </p>
+          <ul class="install-tip">
+            <li><strong>iPhone (Safari):</strong> Paylaş simgesine dokunun → <em>Ana Ekrana Ekle</em> seçin.</li>
+            <li><strong>Android (Chrome):</strong> Yukarıdaki butona dokunun veya sağ üst menü (⋮) → <em>Uygulamayı yükle</em>.</li>
+            <li>İlk açılıştan sonra metin, lügat ve yazı tipleri çevrimdışı önbellekte saklanır.</li>
+          </ul>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">Okuma Verisi</div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;" id="settingsProgressSummary">
+            0 / 6 bölüm tamamlandı. İlerlemeniz ve tercihleriniz bu cihazda saklanır.
+          </p>
+          <button class="danger-btn" id="openResetConfirmBtn">Okuma İlerlemesini Sıfırla</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sabit Alt Sekme Çubuğu -->
+    <nav class="bottom-tabbar" aria-label="Ana menü">
+      <div class="bottom-tabbar-inner">
+        <button class="tab-btn active" data-tab="home">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span>Ana Sayfa</span>
+        </button>
+        <button class="tab-btn" data-tab="search">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+          <span>Ara</span>
+        </button>
+        <button class="tab-btn" data-tab="glossary">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+          <span>Lügat</span>
+        </button>
+        <button class="tab-btn" data-tab="settings">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h.08a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.08a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Ayarlar</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       B. ODAKLI OKUMA EKRANI (READER VIEW)
+       ===================================================================== -->
+  <div id="readerView" class="hidden">
+    <div class="reader-progress-rail" aria-hidden="true">
+      <div class="reader-progress-fill" id="readerProgressFill"></div>
+    </div>
+
+    <header class="reader-topbar" id="readerTopbar">
+      <div class="reader-topbar-inner">
+        <button class="topbar-icon-btn" id="backToHomeBtn" aria-label="Ana sayfaya dön">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="reader-top-center">
+          <div class="reader-top-title" id="readerTopTitle">Giriş & İhtar</div>
+          <div class="reader-top-meta" id="readerTopMeta">S:48 • %0</div>
+        </div>
+        <button class="topbar-icon-btn" id="topMarkDoneBtn" aria-label="Okundu olarak işaretle" aria-pressed="false">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="reader-main" id="readerMain">
+      <div class="reader-header">
+        <div class="reader-header-meta">
+          <span class="page-badge" id="readerMetaPage">Orijinal: S:48</span>
+          <span class="page-badge" id="readerMetaTime">2 dk okuma</span>
+          <span class="done-badge hidden" id="readerMetaDone">✓ Okundu</span>
+        </div>
+        <h1 id="readerTitle">Giriş & İhtar</h1>
+        <p id="readerSubtitle">Haşre Dair İki İhtar ve Âyet-i Kerime</p>
+      </div>
+
+      <div class="sub-nav-wrap hidden" id="subNavWrap">
+        <div class="sub-nav-strip" id="subNavStrip"></div>
+      </div>
+
+      <article class="reading-body dict-enabled lh-normal" id="readingBody"></article>
+
+      <div class="complete-card">
+        <div>
+          <strong>Bu bölümü tamamladınız mı?</strong>
+          <span>İlerlemenize eklemek için işaretleyebilirsiniz.</span>
+        </div>
+        <button class="complete-toggle-btn" id="markCompleteBtn">Okundu Olarak İşaretle</button>
+      </div>
+
+      <div class="reader-footer-nav">
+        <button class="nav-card" id="prevChapterBtn">
+          <span>← Önceki</span>
+          <strong id="prevChapterTitle">—</strong>
+        </button>
+        <button class="nav-card next" id="nextChapterBtn">
+          <span>Sonraki →</span>
+          <strong id="nextChapterTitle">—</strong>
+        </button>
+      </div>
+      <div class="swipe-hint" id="swipeHint">İpucu: Bölüm değiştirmek için sağa/sola kaydırabilirsiniz</div>
+    </main>
+
+    <!-- Okuyucu Alt Araç Çubuğu -->
+    <nav class="reader-bottombar" id="readerBottombar" aria-label="Okuma araçları">
+      <div class="reader-bottombar-inner">
+        <button class="rbar-btn" id="rbarPrevBtn" aria-label="Önceki bölüm">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Önceki</span>
+        </button>
+        <button class="rbar-btn" id="rbarTocBtn" aria-label="Bölüm listesi">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Bölümler</span>
+        </button>
+        <button class="rbar-btn" id="rbarGlossaryBtn" aria-label="Mini lügat">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+          <span>Lügat</span>
+        </button>
+        <button class="rbar-btn" id="rbarAaBtn" aria-label="Görünüm ve yazı ayarları">
+          <span class="rbar-aa">Aa</span>
+          <span>Görünüm</span>
+        </button>
+        <button class="rbar-btn" id="rbarNextBtn" aria-label="Sonraki bölüm">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <span>Sonraki</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       C. OVERLAY & MOBİL BOTTOM SHEET'LER
+       ===================================================================== -->
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- 1. Bölümler Sheet -->
+  <aside class="sheet" id="tocSheet" role="dialog" aria-modal="true" aria-label="Bölümler">
+    <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h3>Bölümler</h3>
+        <small>Onuncu Söz • Haşir Bahsi</small>
+      </div>
+      <button class="sheet-close-btn" data-close-sheet aria-label="Kapat">✕</button>
+    </div>
+    <div class="sheet-body" id="tocList"></div>
+  </aside>
+
+  <!-- 2. Mini Lügat Sheet -->
+  <aside class="sheet" id="glossarySheet" role="dialog" aria-modal="true" aria-label="Mini Lügat" style="height: 82dvh;">
+    <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h3>Mini Lügat</h3>
+        <small id="sheetGlossaryCount">128 kelime</small>
+      </div>
+      <button class="sheet-close-btn" data-close-sheet aria-label="Kapat">✕</button>
+    </div>
+    <div style="padding: 10px 16px 6px; border-bottom: 1px solid var(--border); flex-shrink: 0;">
+      <div class="search-box">
+        <svg class="search-icon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+        <input type="search" id="sheetGlossaryInput" placeholder="Kelime veya anlam ara..." autocomplete="off" />
+        <button class="search-clear-btn hidden" id="sheetGlossaryClear" aria-label="Aramayı temizle">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetGlossaryList"></div>
+  </aside>
+
+  <!-- 3. Okuma Görünüm & Yazı Ayarları Sheet (Aa) -->
+  <aside class="sheet" id="aaSheet" role="dialog" aria-modal="true" aria-label="Görünüm ayarları">
+    <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h3>Görünüm & Yazı</h3>
+        <small>Okuma deneyiminizi özelleştirin</small>
+      </div>
+      <button class="sheet-close-btn" data-close-sheet aria-label="Kapat">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="settings-group-title">Tema</div>
+      <div class="theme-grid" id="aaThemeGrid" style="margin-bottom: 16px;"></div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>Yazı Tipi</strong>
+        </div>
+        <div class="segmented" id="aaFontFamilySeg">
+          <button class="seg-btn" data-val="serif">Serif</button>
+          <button class="seg-btn" data-val="sans">Sans</button>
+        </div>
+      </div>
+
+      <div class="setting-row" style="flex-direction: column; align-items: stretch; gap: 2px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="setting-label"><strong>Yazı Boyutu</strong></div>
+          <span class="page-badge" id="aaFontSizeLabel">18 px</span>
+        </div>
+        <div class="font-slider-wrap">
+          <button class="font-step-btn" id="aaFontDec" aria-label="Yazıyı küçült">A−</button>
+          <input type="range" min="15" max="28" step="1" class="font-slider" id="aaFontSlider" aria-label="Yazı boyutu kaydırıcı" />
+          <button class="font-step-btn" id="aaFontInc" aria-label="Yazıyı büyüt">A+</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><strong>Satır Aralığı</strong></div>
+        <div class="segmented" id="aaLineHeightSeg">
+          <button class="seg-btn" data-val="compact">Sıkı</button>
+          <button class="seg-btn" data-val="normal">Orta</button>
+          <button class="seg-btn" data-val="spacious">Ferah</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><strong>Hizalama</strong></div>
+        <div class="segmented" id="aaAlignSeg">
+          <button class="seg-btn" data-val="left">Sola</button>
+          <button class="seg-btn" data-val="justify">İki Yana</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>Lügat Vurgusu</strong>
+          <span>Metin içi altı çizili kelimeler</span>
+        </div>
+        <button class="switch" id="aaDictSwitch" role="switch" aria-checked="true" aria-label="Lügat vurgusu"></button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <strong>Araç Çubuğunu Gizle</strong>
+          <span>Aşağı kaydırırken tam ekran</span>
+        </div>
+        <button class="switch" id="aaAutoHideSwitch" role="switch" aria-checked="true" aria-label="Araç çubuğunu otomatik gizle"></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 4. Kelime Anlamı Card Sheet -->
+  <aside class="sheet" id="wordSheet" role="dialog" aria-modal="true" aria-label="Kelime anlamı">
+    <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <small style="color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Mini Lügat</small>
+        <h3 id="wordSheetTitle" style="font-family: 'Lora', Georgia, serif; font-size: 21px;"></h3>
+      </div>
+      <button class="sheet-close-btn" data-close-sheet aria-label="Kapat">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="word-sheet-meaning" id="wordSheetMeaning"></p>
+      <div class="word-sheet-actions">
+        <button class="sheet-action-btn" id="wordCopyBtn">Kopyala</button>
+        <button class="sheet-action-btn primary" id="wordOpenDictBtn">Lügat'ta Gör</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 5. İlerleme Sıfırlama Onay Sheet -->
+  <aside class="sheet" id="confirmResetSheet" role="dialog" aria-modal="true" aria-label="Sıfırlama onayı">
+    <div class="sheet-handle-zone"><div class="sheet-handle"></div></div>
+    <div class="sheet-header">
+      <div>
+        <h3>İlerlemeyi Sıfırla</h3>
+        <small>Bu işlem geri alınamaz</small>
+      </div>
+      <button class="sheet-close-btn" data-close-sheet aria-label="Kapat">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 18px;">
+        Okundu olarak işaretlenen tüm bölümler ve bölüm içi okuma konumlarınız silinecektir. Tema ve yazı ayarlarınız korunur.
+      </p>
+      <div class="word-sheet-actions">
+        <button class="sheet-action-btn" data-close-sheet>Vazgeç</button>
+        <button class="sheet-action-btn" id="confirmResetBtn" style="background: var(--danger); border-color: var(--danger); color: #FFFFFF;">Sıfırla</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bildirim Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button class="toast-action hidden" id="toastActionBtn"></button>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. MİNİ LÜGAT VERİSİ (ORİJİNAL METİNDEN BİREBİR KORUNDU)
+       ===================================================================== */
+    const DICTIONARY = {
+      "haşir": "Yeniden dirilip mahşer meydanında toplanma.",
+      "temsil": "Örnekleme, benzetme yoluyla anlatma, hikâyeleme.",
+      "teşbih": "Benzetme; bir şeyi başka bir şeye benzeterek anlatma.",
+      "teshil": "Kolaylaştırma.",
+      "hakaik": "Hakikatler, gerçekler.",
+      "müteaddid": "Birden çok, çeşitli, birçok.",
+      "mütesanid": "Birbirine dayanan, birbirini destekleyen.",
+      "kinaiyat": "İmalı, üstü kapalı anlatımlar, kinayeler.",
+      "avam": "Halk tabakası, sıradan insanlar.",
+      "sefahet": "Zevk ve eğlenceye düşkünlük, haram ve boş işlere dalma.",
+      "irtikâb": "Kötü bir iş işleme, günah veya suç işleme.",
+      "mîrî": "Devlete, hükümete ait olan.",
+      "istihdam": "Görevlendirme, hizmette çalıştırma.",
+      "şedid": "Şiddetli, sert, çetin.",
+      "dehalet": "Sığınma, aman dileme.",
+      "temerrüd": "İnat etme, dikbaşlılık gösterme, itaatsizlik.",
+      "safsatiyat": "Boş, asılsız, yanıltıcı sözler ve iddialar.",
+      "münazara": "Tartışma, karşılıklı delil ileri sürme.",
+      "musanna'": "Sanatlı, ince işçilikle yapılmış.",
+      "ilânname": "Bildiri, duyuru belgesi.",
+      "turra": "Padişahın imzası, mührü (tuğra).",
+      "sikke": "Mühür, damga; madenî para.",
+      "firengî": "Avrupa tarzı, Batılılara ait.",
+      "meşher": "Sergi, teşhir yeri.",
+      "muvakkat": "Geçici, kısa süreli.",
+      "tebdil": "Değiştirme, başka bir hâle çevirme.",
+      "delail": "Deliller, kanıtlar.",
+      "mahkeme-i kübra": "Büyük mahkeme, kıyamet günü kurulacak ilahî mahkeme.",
+      "mükâfat": "Ödül.",
+      "mücazat": "Cezalandırma, karşılık olarak verilen ceza.",
+      "bâhusus": "Özellikle, bilhassa.",
+      "icraat": "Yapılan işler, uygulamalar.",
+      "mükellef": "Süslü, mükemmel, gösterişli; (hukukta) yükümlü.",
+      "murassa": "Değerli taşlarla süslenmiş.",
+      "müzeyyen": "Süslü, bezenmiş.",
+      "tecavüz": "Sınırı aşma, saldırı, haksızlık etme.",
+      "mütevaziyane": "Alçakgönüllü bir şekilde.",
+      "havf": "Korku.",
+      "heybet": "Görkem, saygı uyandıran büyüklük.",
+      "kerem": "Cömertlik, ikram, iyilik.",
+      "izzet": "Yücelik, şeref, onur.",
+      "haysiyet": "Saygınlık, onur, değer.",
+      "te'dib": "Edeplendirme, terbiye etme, cezalandırma.",
+      "zalim": "Zulmeden, haksızlık yapan.",
+      "mazlum": "Zulme ve haksızlığa uğramış.",
+      "zillet": "Alçaklık, düşkünlük, hor görülme.",
+      "mülteci": "Sığınmacı, sığınan kimse.",
+      "taltif": "İltifat etme, ödüllendirme, gönül alma.",
+      "haşmet": "Büyüklük, görkem, azamet.",
+      "raiyet": "Halk, bir hükümdarın yönetimi altındaki insanlar.",
+      "sehavet": "Cömertlik, eli açıklık.",
+      "mat'umat": "Yiyecekler, nimetler, yemekler.",
+      "dâr-ı ziyafet": "Ziyafet evi, ikram ve sofra yeri.",
+      "telezzüz": "Lezzet alma, tat duyma.",
+      "zeval": "Sona erme, yok olma, geçip gitme.",
+      "firak": "Ayrılık.",
+      "mu'ciznüma": "Mucize gösteren, insanı hayrete düşüren.",
+      "teşkil": "Oluşturma, meydana getirme.",
+      "teşhir": "Sergileme, gösterme.",
+      "cemal": "Güzellik.",
+      "kemal": "Olgunluk, mükemmellik.",
+      "letaif": "İnce duygular, manevî latifeler.",
+      "istihsan": "Beğenme, güzel görme, takdir etme.",
+      "mahfî": "Gizli, saklı.",
+      "nazirsiz": "Eşsiz, benzersiz.",
+      "müştak": "Özleyen, arzulayan, istekli.",
+      "işhad": "Şahit tutma, gösterme.",
+      "adavet": "Düşmanlık.",
+      "tahkir": "Aşağılama, hakaret etme.",
+      "musibetzede": "Belaya, felakete uğramış.",
+      "matlub": "İstenen, arzu edilen şey.",
+      "hacet": "İhtiyaç, gereksinim.",
+      "kaza": "Yerine getirme; ilahî hükmün gerçekleşmesi.",
+      "içtima": "Toplanma, bir araya gelme.",
+      "eşraf": "İleri gelenler, saygın kimseler.",
+      "yaver-i ekrem": "En büyük yardımcı, en şerefli elçi.",
+      "perverde": "Beslenmiş, yetiştirilmiş.",
+      "makarr-ı saltanat": "Saltanat merkezi, başkent.",
+      "teb'îd": "Uzaklaştırma, sürgün etme.",
+      "tazib": "Azap verme, sıkıntıya sokma.",
+      "marzî": "Hoşnut olunan, razı olunan.",
+      "mukteza": "Gerek, icap.",
+      "nüzhetgâh": "Gezinti ve mesire yeri.",
+      "tahavvül": "Değişim, başka bir duruma dönüşme.",
+      "müstemir": "Sürekli, devamlı.",
+      "istidad": "Yetenek, kabiliyet, potansiyel.",
+      "zabt": "Kayıt altına alma, koruma.",
+      "muhasebe": "Hesaplaşma, hesap görme.",
+      "hulf-ül va'd": "Sözünden dönme, vaadini yerine getirmeme.",
+      "tevatür": "Yalan üzerine birleşmeleri imkânsız kalabalıkların nakletmesi.",
+      "icma'": "Fikir birliği, görüş birliği.",
+      "bîkarar": "Kararsız, sürekli değişen.",
+      "mütegayyir": "Değişen, başkalaşan.",
+      "nevruz": "Bahar günü, yeni gün.",
+      "tebeddülat": "Değişiklikler, dönüşümler.",
+      "ihtifalât": "Törenler, şenlikler, merasimler.",
+      "muannid": "İnatçı, gerçeği bildiği hâlde direten.",
+      "bahir": "Apaçık, parlak.",
+      "zahir": "Açık, görünen, ortada olan.",
+      "inayet": "Yardım, lütuf, iyilik.",
+      "emarat": "Belirtiler, işaretler.",
+      "semerat": "Meyveler, sonuçlar.",
+      "basiret": "Kalp gözü, gerçeği görme yeteneği.",
+      "yakînen": "Kesin olarak, şüphesiz bir şekilde.",
+      "ekmel": "En mükemmel, en kusursuz.",
+      "ecmel": "En güzel.",
+      "eşmel": "En kapsamlı.",
+      "ecell": "En yüce, en büyük.",
+      "muhal": "İmkânsız.",
+      "ma'dele-i ulya": "En yüce adalet.",
+      "mekreme-i uzma": "En büyük cömertlik ve ikram.",
+      "bürhan": "Kesin delil, kuvvetli kanıt.",
+      "i'cazkâr": "Mucizevî, benzeri yapılamayan.",
+      "hafîziyet": "Koruyuculuk, muhafaza etme.",
+      "elvah-ı mahfuza": "Korunmuş levhalar (kader kayıtları).",
+      "iddihar": "Biriktirme, depo etme, saklama.",
+      "inzibat": "Düzen, disiplin.",
+      "ihya": "Diriltme, hayat verme.",
+      "imate": "Öldürme.",
+      "sayha": "Yüksek ses, çağrı (İsrafil'in Sur sesi).",
+      "galatsız": "Hatâsız, yanlışsız.",
+      "sehivsiz": "Yanılmasız, eksiksiz.",
+      "âsan": "Kolay.",
+      "hısn-ı hasîn": "Sağlam kale, güvenli sığınak.",
+      "fena-yı mutlak": "Tamamen yok oluş, mutlak hiçlik.",
+      "sıddıkîn": "Doğruluğu tam olanlar, sadık müminler.",
+      "nakliye": "Nakle dayanan, vahiy ve rivayetle bildirilen.",
+      "vâzıh": "Açık, net, anlaşılır."
+    };
+
+    /* =====================================================================
+       2. ANA BÖLÜMLER (ORİJİNAL ENVAR NEŞRİYAT S:48 – S:93 BİREBİR KORUNDU)
+       ===================================================================== */
+    const CHAPTERS = [
+      {
+        id: "giris-ihtar",
+        num: 1,
+        title: "Giriş & İhtar",
+        subtitle: "Haşre Dair İki İhtar ve Âyet-i Kerime",
+        pageRange: "S:48",
+        readTime: "2 dk okuma",
+        subLinks: [],
+        content: `
+          <div class="page-marker">Orijinal Sayfa: S:48</div>
+          <div class="arabic-block">
+            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ<br/>
+            فَانْظُرْ اِلٰى اٰثَارِ رَحْمَتِ اللّٰهِ كَيْفَ يُحْيِى الْاَرْضَ بَعْدَ مَوْتِهَا اِنَّ ذٰلِكَ لَمُحْيِى الْمَوْتٰى وَهُوَ عَلٰى كُلِّ شَىْءٍ قَدِيرٌ
+          </div>
+          <p><strong>İhtar:</strong> Şu Onuncu Söz'de, haşir ve âhiretin çok kuvvetli ve kat'î delilleri, temsilî bir hikâye suretinde teshil için zikredilmiştir. Temsilâtın hakaikı, teşbih ve kinaiyat gibi müteaddid ve mütesanid suretlerde ifade ediliyor. Tâ ki avam da anlasın ve hakikatin yüceliğine kolayca çıksın.</p>
+          <p><em>Kardeşim!</em> Benden, haşir ve âhirete dair basit ve avamın anlayacağı bir tarzda bir izah istedin. Öyle ise sen de benimle beraber şu temsilî hikâyeciğe bak, dinle:</p>
+        `
+      },
+      {
+        id: "mukaddime-hikaye",
+        num: 2,
+        title: "Mukaddime & Temsilî Hikâye",
+        subtitle: "İki Arkadaşın Memleket Seyahati",
+        pageRange: "S:49 – S:51",
+        readTime: "4 dk okuma",
+        subLinks: [
+          { id: "hikaye-bas", label: "Hikâye-i Temsiliye" },
+          { id: "hikaye-munazara", label: "Münazara" }
+        ],
+        content: `
+          <div class="page-marker">Orijinal Sayfa: S:48 – S:49</div>
+          <h3 id="hikaye-bas">Hikâye-i Temsiliye</h3>
+          <p>Bir zaman iki adam, Cennet gibi güzel bir memlekete gidiyorlar. (Şu dünyaya işaret.) Bakarlar ki, herkes ev, dükkân ve kapılarını açık bırakıp muhafazasına dikkat etmiyorlar. Mal ve para meydanda sahipsiz kalıyor. O adamlardan birisi, her istediği şeye elini uzatıp ya çalıyor, ya gasbediyor. Hevasına tebaiyet edip her nevi zulmü ve sefahet irtikâb ediyor. Ahali de ona ilişmiyorlar.</p>
+          <p>Diğer arkadaşı ona dedi: "Ne yapıyorsun? Ceza çekeceksin, beni de belaya sokacaksın. Bu mallar mîrî malıdır. Bu memleketin ahalisi, ya asker veya memurdurlar. Bu işlerde istihdam ediliyorlar. Onun için sana ilişmiyorlar. Fakat nizamat şedid ve kat'îdir. Padişahın her yerde telefonu ve memurları var. Çabuk git, dehalet et."</p>
+
+          <div class="page-marker">Orijinal Sayfa: S:49 – S:51</div>
+          <h3 id="hikaye-munazara">İki Arkadaşın Münazarası</h3>
+          <p>Fakat o sersem, temerrüd edip dedi: "Yok, mîrî malı değil, belki vakıf malıdır; sahipsizdir. Herkes istediği gibi tasarruf edebilir. Bu güzel şeylerin istifadesinden beni men'edecek hiçbir sebep görmüyorum. Gözümle görmedikçe inanmam ki, bunların bir sahibi var."</p>
+          <p>Hem pek çok safsatiyat söyledi. İkisi arasında ciddi bir münazara başladı.</p>
+          <p>Evvelâ o sersem dedi: "Kimdir o padişah? Ben tanımıyorum."</p>
+          <p>Arkadaşı ona cevaben dedi: "Bir köy muhtarsız olmaz. Bir iğne ustasız olmaz, sahipsiz olamaz. Bir harf kâtipsiz olamaz, biliyorsun. Nasıl oluyor ki, nihayet derecede muntazam şu memleket hâkimsiz olur? Ve bu kadar çok serveti bulunan, her saatte bir memleketin mahsulâtını tren gibi gaibden getiren şu servet sahibi nasıl gizli olabilir? Hem bütün bu ilânname ve beyannameler ve her şey üstünde görünen turra ve sikke ve paralar, hiçbir cihetle şüphe bırakmaz ki, bütün işler bir padişah-ı zîşanın emriyle cereyan ediyor."</p>
+          <p>İşte, o iki adamdan birincisi (münkir ve sefih), gözünü hakikatten yumup şu güzel ve musanna' memleketi bir harabe ve sahipsiz bir mera zannetti. İkincisi (mü'min ve mütefekkir) ise, her şeye hakikatin gözüyle baktı ve her eserde o Büyük Sultan'ın mührünü okudu.</p>
+        `
+      },
+      {
+        id: "oniki-suret",
+        num: 3,
+        title: "On İki Suret",
+        subtitle: "Temsilin 12 Hakikati (1. – 12. Suretler)",
+        pageRange: "S:52 – S:62",
+        readTime: "9 dk okuma",
+        subLinks: [
+          { id: "suret-1", label: "1. Suret" },
+          { id: "suret-2", label: "2. Suret" },
+          { id: "suret-3", label: "3. Suret" },
+          { id: "suret-4", label: "4. Suret" },
+          { id: "suret-5", label: "5. Suret" },
+          { id: "suret-6", label: "6–7. Suret" },
+          { id: "suret-8", label: "8–9. Suret" },
+          { id: "suret-10", label: "10–12. Suret" }
+        ],
+        content: `
+          <div class="page-marker">Orijinal Sayfa: S:50 – S:52</div>
+          <h3 id="suret-1">Birinci Suret</h3>
+          <p>Ey arkadaş! Gel bak: Bütün bu memlekette, her şeyde o Padişah'ın sikkesi ve turrası var. Meselâ: Bir Firengî şapka gibi, bir parça kumaştan tut, tâ binlerle sanatlı eşyaya kadar hepsi O'nun ilânnameleri gibi konuşuyorlar. Bütün bu memleketin eşyası, O'nun meşheridir. Bir şahıs böyle bir memlekete girse, o şahıs bilir ki, şu muvakkat misafirhane ve şu tebdil edilen sahneler arkasında ebedî bir saltanat ve daimî bir mahkeme-i kübra vardır.</p>
+          <p>Nasıl ki, bir memlekette kışta bütün nebâtatın hayatları kesilip baharda yeniden ihyaları, o memleket sahibinin sonsuz kudretine delaildir; aynen öyle de, insanın ölümü ve haşri, o Padişah'ın âdil ve hakîm icraatının bir neticesidir. Mükâfat ve mücazat olmaksızın böyle muazzam bir saltanatın devam etmesi, hikmet ve adalete münâfîdir.</p>
+
+          <h3 id="suret-2">İkinci Suret</h3>
+          <p>Gel, şimdi bu memleketin her tarafında seyahat edelim. Bak, ne görüyoruz? Her yerde mükellef sofralar, murassa saraylar, müzeyyen bahçeler açılmış. Bâhusus her bir misafire, onun istidadına ve rütbesine göre ikramlar yapılıyor.</p>
+          <p>Fakat dikkat et! Şu kadar büyük icraat ve muazzam misafirperverlik içinde, bazı sersemler edepsizlik edip başkalarının hakkına tecavüz ediyorlar. Öyle ise elbette bu şefkatli ve heybetli Padişah'ın, hem mütevaziyane itaat edenleri taltif edecek, hem de zalim ve edepsizleri te'dib edecek bir mahkeme-i kübrası vardır. Yoksa haşmet ve izzet ve haysiyet, o saltanattan selbolur.</p>
+
+          <div class="page-marker">Orijinal Sayfa: S:53 – S:55</div>
+          <h3 id="suret-3">Üçüncü Suret</h3>
+          <p>Bak, şu memlekette hem büyük bir kerem ve sehavet, hem de şedid bir izzet ve heybet görünüyor. Zalim, izzetinde kalıp mazlum zilletinde kalmıyor; belki bir mülteci gibi Padişah'ın dergâhına sığınıyor. Madem ki dünyada çok zaman zalim izzetinde, mazlum zilletinde ölüp gidiyorlar; elbette bir mahkeme-i kübra'ya bırakılıyorlar.</p>
+          <p>Çünkü havf ve reca dengesi, ancak o büyük hesap gününün varlığıyla muhafaza edilir. Padişah'ın keremi, itaatkâr raiyetini ebedî saadetle taltif etmeyi iktiza eder.</p>
+
+          <h3 id="suret-4">Dördüncü Suret</h3>
+          <p>Gel, bak! Şu memleket, muhteşem bir dâr-ı ziyafet ve mu'ciznüma bir teşkil ve teşhir meydanıdır. Her nevi mat'umat ve çeşit çeşit lezzetli nimetler, misafirlerin önüne serilmiş. Fakat bir de bakıyoruz ki, misafirler o nimetlerden tam telezzüz edemeden, zeval ve firak elemiyle bu dünyadan göçüp gidiyorlar.</p>
+          <p>Eğer ebedî bir dâr-ı saadet ve daimî bir ziyafetgâh olmasaydı, şu kadar masraf ve ikram, abes ve hikmetsiz olurdu. O cemal ve kemal sahibi Padişah'ın rahmet ve sehaveti buna asla rıza göstermez.</p>
+
+          <h3 id="suret-5">Beşinci Suret</h3>
+          <p>Bak, şu sergi ve meşherde, hadsiz letaif ve nazirsiz sanat eserleri teşhir ediliyor. O büyük sanatkâr, kendi gizli hazinelerini ve mahfî cemalini görmek ve göstermek istiyor. Bunun için de o eserleri istihsan edecek, takdir edip hayran olacak müştak şahitler istiyor ve onları işhad ediyor.</p>
+          <p>Eğer ölüm bir ebedî yokluk olsaydı, bütün o seyirciler dağılıp gider, o sanatkâra karşı bir nevi adavet ve tahkir manası çıkardı. İşte bu sırdandır ki, o sanatkâr, kendisine müştak olanları ebedî bir âlemde tekrar toplayacaktır.</p>
+
+          <div class="page-marker">Orijinal Sayfa: S:56 – S:62</div>
+          <h3 id="suret-6">Altıncı & Yedinci Suretler</h3>
+          <p><strong>Altıncı Suret:</strong> Gel bak, şu memlekette ne kadar çok musibetzede ve muhtaç insanlar var. Herkesin en küçük bir haceti ve matlubu bile kemal-i merhametle kaza ediliyor. Bir tek karıncanın bile rızkını unutmayan, duasına icabet eden bir Padişah, nasıl olur da en büyük ve en küllî dua olan ebediyet isteğini reddeder?</p>
+          <p><strong>Yedinci Suret:</strong> Bak, bu memlekette büyük bir içtima var. Eşraf ve ileri gelenler, Padişah'ın en büyük yaver-i ekremi etrafında toplanmışlar. Onun emir ve talimatıyla hareket ediyorlar. Bütün o insanlar, bu geçici misafirhaneden sonra asıl makarr-ı saltanat olan ebedî vatana davet ediliyorlar.</p>
+
+          <h3 id="suret-8">Sekizinci & Dokuzuncu Suretler</h3>
+          <p><strong>Sekizinci Suret:</strong> Şu memlekette her şeyin bir başı, bir yöneticisi ve bir perverde edicisi var. İtaatsizlerin teb'îd ve tazib edilmesi, marzî kulların mükâfatlandırılması, saltanatın muktezasıdır.</p>
+          <p><strong>Dokuzuncu Suret:</strong> Baksana! Şu koca dünya, daimî bir tahavvül ve müstemir bir değişim içinde bir nüzhetgâh ve bir meşher gibidir. Hiçbir şey durmuyor, sürekli akıp gidiyor. Fakat her insanın ve her canlının istidadı ve yaptığı bütün işler, müteaddid defterlerde zabt ve muhafaza ediliyor. Elbette bu zabt, büyük bir muhasebe içindir.</p>
+
+          <h3 id="suret-10">Onuncu, Onbirinci & Onikinci Suretler</h3>
+          <p><strong>Onuncu Suret:</strong> O büyük Sultan, bütün fermanlarında ve elçileri vasıtasıyla kat'î olarak va'd etmiştir ki: "Bu fânî memleketten sonra sizi bâkî bir diyara alacağım." Bir Sultan-ı Zîşan için hulf-ül va'd, yani sözünden dönmek, izzet ve azametine asla yakışmaz. Bu hakikatte bütün peygamberler ve evliya tevatür ve icma' ile müttefiktirler.</p>
+          <p><strong>Onbirinci Suret:</strong> Bak, şu bîkarar ve mütegayyir dünya, her nevruz baharında yeniden diriliyor. Bu büyük tebeddülat ve ihtifalât, o Sultan'ın hem geçmişi, hem geleceği nasıl kudretiyle idare ettiğini muannid olanlara bile bahir ve zahir bir şekilde gösteriyor.</p>
+          <p><strong>Onikinci Suret:</strong> İşte bu oniki suretin hepsi birden, basiret gözüne yakînen gösterir ki: Bu geçici âlemin arkasında ebedî bir dâr-ı saadet vardır. O memleketin sahibi olan Zât-ı Zülcelal, rahmet ve inayetinin bütün emarat ve semeratıyla bizlere ekmel, ecmel, eşmel ve ecell bir ahiret hayatını müjdelemektedir. Bunun aksini düşünmek ise aklen muhal ve saltanatın izzetine tamamen zıttır.</p>
+        `
+      },
+      {
+        id: "oniki-hakikat",
+        num: 4,
+        title: "Birinci – On İkinci Hakikatler",
+        subtitle: "İsm-i Hakîm, Kerîm, Rahîm, Âdil, Hafîz, Kadîr vb. Hakikatler",
+        pageRange: "S:63 – S:85",
+        readTime: "7 dk okuma",
+        subLinks: [
+          { id: "hak-1", label: "1–2. Hakikat" },
+          { id: "hak-3", label: "3–6. Hakikat" },
+          { id: "hak-7", label: "7–12. Hakikat" }
+        ],
+        content: `
+          <div class="page-marker">Orijinal Sayfa: S:63 – S:69</div>
+          <h3 id="hak-1">Birinci & İkinci Hakikatler</h3>
+          <p><strong>Birinci Hakikat (Bâb-ı Rububiyet ve Saltanat):</strong> Hiç mümkün müdür ki, bir saltanat, hem kemal-i intizam ile idare edilsin, hem de itaat edenlere mükâfat, isyan edenlere mücazat vermesin? Hâşâ! Bu, hikmet ve ma'dele-i ulya ile asla bağdaşmaz.</p>
+          <p><strong>İkinci Hakikat (Bâb-ı Kerem ve Rahmet):</strong> Yeryüzünde bu kadar nihayetsiz bir mekreme-i uzma ve ikram varken, bütün o nimetleri zeval ile hiçliğe mahkûm etmek muhal ender muhaldir. Elbette o rahmet, ebedî bir dâr-ı saadetle taçlanacaktır.</p>
+
+          <div class="page-marker">Orijinal Sayfa: S:70 – S:79</div>
+          <h3 id="hak-3">Üçüncü – Altıncı Hakikatler</h3>
+          <p><strong>Üçüncü Hakikat (Hikmet ve Adalet):</strong> Hiçbir zerrede israf etmeyen, her şeyi en ince bir mizan ile tartan Zât-ı Hakîm, insanın bu kadar duygularını ve ebediyet arzusunu abes yere vermiş olamaz.</p>
+          <p><strong>Dördüncü Hakikat (Cûd ve Sehavet):</strong> Hadsiz nimetleri, en güzel bir tarzda ihsan eden O cömert Nakkaş, elbette hakiki nimetlerin ebedî olduğu bir âlemi açacaktır.</p>
+          <p><strong>Beşinci Hakikat (Şefkat ve İnayet):</strong> En zayıf ve âciz mahlukların imdadına yetişen rahmet, bütün insanlığın en büyük istimdadı olan ebedî hayat duasını reddetmez.</p>
+          <p><strong>Altıncı Hakikat (Haşmet ve Sermediyet):</strong> Zamanın ve mekânın sahibi olan Zât-ı Zülcelal, bütün âlemleri birer emirber nefer gibi teshir edip çalıştırıyor.</p>
+
+          <div class="page-marker">Orijinal Sayfa: S:80 – S:85</div>
+          <h3 id="hak-7">Yedinci – Onikinci Hakikatler (Hafîziyet, Va'd ve İhya)</h3>
+          <p><strong>Hafîziyet:</strong> Kâinatta hiçbir şey kaybolmuyor. Bütün hayat tarihçeleri, çekirdeklerde ve elvah-ı mahfuza'da kemal-i inzibat ile iddihar ediliyor. Bu kadar ince bir hafîziyet, büyük bir mahkeme ve muhasebe içindir.</p>
+          <p><strong>Va'd ve Vaîd:</strong> Bütün semavî kitaplar ve peygamberler, haşrin vukuunu haber veriyor. Allah'ın vaadinde hulf-ül va'd muhaldir.</p>
+          <p><strong>İhya ve İmate:</strong> Her baharda üç yüz binden fazla bitki ve hayvan türünü galatsız, sehivsiz, bir tek sayha gibi dirilten kudret için, bütün insanları bir tek nefis gibi diriltmek son derece âsan ve kolaydır.</p>
+        `
+      },
+      {
+        id: "hatime-netice",
+        num: 5,
+        title: "Hâtime & Netice",
+        subtitle: "Haşrin Büyük Delilleri ve Beş Nokta",
+        pageRange: "S:86 – S:91",
+        readTime: "3 dk okuma",
+        subLinks: [],
+        content: `
+          <div class="page-marker">Orijinal Sayfa: S:86 – S:91</div>
+          <h3>Hâtime</h3>
+          <p>Ey arkadaş! İşte bu Oniki Suret ve Oniki Hakikat, bir hısn-ı hasîn gibi haşir ve âhiret hakikatini muhafaza eder. Bu hakikatleri dikkatle düşünen bir insan, imanın nuruyla dünyaya bakar ve ölümün bir fena-yı mutlak değil, belki ebedî bir âleme terhis ve geçiş kapısı olduğunu yakînen görür.</p>
+          <p>Cenab-ı Hak bizleri bu hakikatlere tam iman eden, mizan ve muhasebeye hazırlanan sıddıkîn zümresine ilhak eylesin. Âmin!</p>
+        `
+      },
+      {
+        id: "ibni-sina-ek",
+        num: 6,
+        title: "İbn-i Sina Notu & Ek",
+        subtitle: "Felsefî Değerlendirme ve Hatime Duası",
+        pageRange: "S:92 – S:93",
+        readTime: "2 dk okuma",
+        subLinks: [],
+        content: `
+          <div class="page-marker">Orijinal Sayfa: S:92 – S:93</div>
+          <h3>Hâtime'nin Zeyli ve İbn-i Sina'nın Sözü</h3>
+          <p>Hükemanın en dâhîlerinden olan İbn-i Sina, haşr-i cismanî hakkında demiş ki:</p>
+          <div class="quote-card">
+            "Haşir, akıl ölçüsüyle anlaşılmaz; biz ona iman ederiz, fakat nakliye ve vahiy ile sabit olmuştur."
+          </div>
+          <p>Lâkin Kur'an-ı Hakîm'in nuruyla ve şu Onuncu Söz'ün beyanıyla ispat edilmiştir ki; haşir, hem naklen, hem de aklen son derece vâzıh, kolay ve zarurî bir hakikattir. Kur'an'ın i'cazkâr delilleri, bu hakikati güneş gibi aydınlatmıştır.</p>
+          <div class="arabic-block">
+            سُبْحَانَكَ لاَ عِلْمَ لَنَا اِلاَّ مَا عَلَّمْتَنَا اِنَّكَ اَنْتَ الْعَلِيمُ الْحَكِيمُ
+          </div>
+        `
+      }
+    ];
+
+    /* =====================================================================
+       3. TÜRKÇE YARDIMCILARI & ARAMA DİZİNİ
+       ===================================================================== */
+    const trLower = (s) => (s || "").toLocaleLowerCase("tr");
+    const trCap = (s) => s ? s.charAt(0).toLocaleUpperCase("tr") + s.slice(1) : "";
+    const escapeHtml = (s) => (s || "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    // Hızlı O(1) lügat erişimi (Türkçe küçük harf anahtarlı)
+    const DICT_MAP = new Map();
+    Object.entries(DICTIONARY).forEach(([k, v]) => DICT_MAP.set(trLower(k), { key: k, meaning: v }));
+    const SORTED_DICT_KEYS = Object.keys(DICTIONARY).sort((a, b) => b.length - a.length);
+    const SORTED_DICT_ENTRIES = Object.entries(DICTIONARY).sort((a, b) => a[0].localeCompare(b[0], "tr"));
+
+    // Türkçe İ/I ve i/ı uyumlu metin eşleştirme için deseni normalize eden yardımcı
+    function buildTrHighlightRegex(keys) {
+      const pattern = keys.map(k => {
+        return escapeRegex(k).replace(/[iİıI]/g, ch =>
+          (ch === "i" || ch === "İ") ? "[iİ]" : "[ıI]"
+        );
+      }).join("|");
+      return new RegExp(`(?<![a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ'])(${pattern})(?![a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ'])`, "gi");
+    }
+    const DICT_REGEX = buildTrHighlightRegex(SORTED_DICT_KEYS);
+
+    // Tam metin arama için önceden düz metin çıkarımı
+    const CHAPTER_PLAIN = CHAPTERS.map(ch => {
+      const div = document.createElement("div");
+      div.innerHTML = ch.content;
+      const text = (div.textContent || "").replace(/\s+/g, " ").trim();
+      const minutes = parseInt(ch.readTime, 10) || 2;
+      return { ch, text, textLower: trLower(text), minutes };
+    });
+
+    /* =====================================================================
+       4. KALICI DURUM (STATE & LOCALSTORAGE - ESKİ VERİ İLE UYUMLU)
+       ===================================================================== */
+    const STORAGE_KEY = "onuncu_soz_mobile_v1";
+    const LEGACY_KEY = "onuncu_soz_modern_v1";
+
+    const THEMES = [
+      { id: "light", label: "Aydınlık", icon: "☀️", meta: "#F6F7F9", status: "default", cls: "swatch-light" },
+      { id: "warm",  label: "Sıcak",    icon: "📜", meta: "#F5EFE3", status: "default", cls: "swatch-warm" },
+      { id: "dark",  label: "Gece",     icon: "🌙", meta: "#0F172A", status: "black-translucent", cls: "swatch-dark" },
+      { id: "oled",  label: "Siyah",    icon: "⚫", meta: "#000000", status: "black", cls: "swatch-oled" }
+    ];
+
+    let state = {
+      theme: "light",
+      fontSize: window.innerWidth < 600 ? 18 : 19,
+      fontFamily: "serif",
+      lineHeight: "normal",
+      textAlign: "left",
+      dictEnabled: true,
+      autoHideChrome: true,
+      swipeNav: true,
+      lastChapterId: CHAPTERS[0].id,
+      completedIds: [],
+      scrollPositions: {}
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null")
+        || JSON.parse(localStorage.getItem(LEGACY_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        state = {
+          ...state,
+          ...saved,
+          completedIds: Array.isArray(saved.completedIds) ? saved.completedIds : [],
+          scrollPositions: saved.scrollPositions && typeof saved.scrollPositions === "object" ? saved.scrollPositions : {}
+        };
+      }
+    } catch (_) {}
+
+    if (!THEMES.some(t => t.id === state.theme)) state.theme = "light";
+    if (!CHAPTERS.some(c => c.id === state.lastChapterId)) state.lastChapterId = CHAPTERS[0].id;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    /* =====================================================================
+       5. DOM REFERANSLARI
+       ===================================================================== */
+    const appShell = document.getElementById("appShell");
+    const readerView = document.getElementById("readerView");
+    const readerTopbar = document.getElementById("readerTopbar");
+    const readerBottombar = document.getElementById("readerBottombar");
+    const readerMain = document.getElementById("readerMain");
+    const readingBody = document.getElementById("readingBody");
+    const overlay = document.getElementById("overlay");
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toastText");
+    const toastActionBtn = document.getElementById("toastActionBtn");
+
+    let activeTab = "home";
+    let currentChapterId = state.lastChapterId;
+    let currentView = "shell"; // "shell" | "reader"
+    let activeSheet = null;
+    let activeWordKey = null;
+    let searchFilter = "all";
+    let activeLetter = "Tümü";
+    let lastScrollY = 0;
+    let chromeHidden = false;
+    let saveScrollTimer = null;
+    let headingObserver = null;
+    let toastTimer = null;
+    let toastCallback = null;
+
+    /* =====================================================================
+       6. TOAST & KOPYALAMA
+       ===================================================================== */
+    function showToast(msg, actionLabel = null, onAction = null, duration = 2600) {
+      clearTimeout(toastTimer);
+      toastTextEl.textContent = msg;
+      toastCallback = onAction;
+      if (actionLabel && onAction) {
+        toastActionBtn.textContent = actionLabel;
+        toastActionBtn.classList.remove("hidden");
+      } else {
+        toastActionBtn.classList.add("hidden");
+      }
+      const inReader = currentView === "reader";
+      toastEl.style.bottom = inReader
+        ? "calc(var(--reader-bottom-h) + var(--safe-bottom) + 14px)"
+        : "calc(var(--tabbar-h) + var(--safe-bottom) + 14px)";
+      toastEl.classList.add("show");
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), duration);
+    }
+
+    toastActionBtn.addEventListener("click", () => {
+      toastEl.classList.remove("show");
+      if (typeof toastCallback === "function") toastCallback();
+    });
+
+    async function copyText(text, successMsg = "Kopyalandı") {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(successMsg);
+      } catch (_) {
+        showToast("Kopyalanamadı");
+      }
+    }
+
+    /* =====================================================================
+       7. TEMA & TİPOGRAFİ UYGULAMA
+       ===================================================================== */
+    function buildThemeGrids() {
+      const html = THEMES.map(t => `
+        <button class="theme-swatch" data-set-theme="${t.id}" aria-label="${t.label} tema">
+          <span class="swatch-dot ${t.cls}">Aa</span>
+          <span>${t.label}</span>
+        </button>
+      `).join("");
+      document.getElementById("settingsThemeGrid").innerHTML = html;
+      document.getElementById("aaThemeGrid").innerHTML = html;
+    }
+
+    function applyPreferences() {
+      const tObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
+      document.documentElement.setAttribute("data-theme", tObj.id);
+      document.getElementById("metaThemeColor").setAttribute("content", tObj.meta);
+      document.getElementById("metaAppleStatus").setAttribute("content", tObj.status);
+      document.getElementById("quickThemeIcon").textContent = tObj.icon;
+      document.getElementById("quickThemeLabel").textContent = tObj.label;
+
+      document.querySelectorAll("[data-set-theme]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setTheme === state.theme);
+      });
+
+      readingBody.style.fontSize = state.fontSize + "px";
+      readingBody.classList.toggle("font-sans", state.fontFamily === "sans");
+      readingBody.classList.remove("lh-compact", "lh-normal", "lh-spacious");
+      readingBody.classList.add("lh-" + state.lineHeight);
+      readingBody.classList.toggle("align-justify", state.textAlign === "justify");
+      readingBody.classList.toggle("dict-enabled", state.dictEnabled);
+
+      const preview = document.getElementById("settingsFontPreview");
+      preview.style.fontSize = Math.min(24, state.fontSize) + "px";
+      preview.classList.toggle("font-sans", state.fontFamily === "sans");
+
+      ["settings", "aa"].forEach(prefix => {
+        document.getElementById(prefix + "FontSizeLabel").textContent = state.fontSize + " px";
+        document.getElementById(prefix + "FontSlider").value = state.fontSize;
+        document.querySelectorAll(`#${prefix}FontFamilySeg .seg-btn`).forEach(b => b.classList.toggle("active", b.dataset.val === state.fontFamily));
+        document.querySelectorAll(`#${prefix}LineHeightSeg .seg-btn`).forEach(b => b.classList.toggle("active", b.dataset.val === state.lineHeight));
+        document.querySelectorAll(`#${prefix}AlignSeg .seg-btn`).forEach(b => b.classList.toggle("active", b.dataset.val === state.textAlign));
+        document.getElementById(prefix + "DictSwitch").setAttribute("aria-checked", String(state.dictEnabled));
+        document.getElementById(prefix + "AutoHideSwitch").setAttribute("aria-checked", String(state.autoHideChrome));
+      });
+      document.getElementById("settingsSwipeSwitch").setAttribute("aria-checked", String(state.swipeNav));
+      document.getElementById("swipeHint").classList.toggle("hidden", !state.swipeNav);
+
+      if (!state.autoHideChrome) setChromeHidden(false);
+    }
+
+    function setTheme(themeId, announce = false) {
+      if (!THEMES.some(t => t.id === themeId)) return;
+      state.theme = themeId;
+      saveState();
+      applyPreferences();
+      if (announce) {
+        const tObj = THEMES.find(t => t.id === themeId);
+        showToast(`Tema: ${tObj.label}`);
+      }
+    }
+
+    /* =====================================================================
+       8. LÜGAT KELİME VURGULAMA
+       ===================================================================== */
+    function highlightDictionaryWords(htmlString) {
+      const temp = document.createElement("div");
+      temp.innerHTML = htmlString;
+      const walker = document.createTreeWalker(temp, NodeFilter.SHOW_TEXT, null, false);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.parentElement && (n.parentElement.closest(".arabic-block") || n.parentElement.closest(".page-marker"))) continue;
+        nodes.push(n);
+      }
+
+      nodes.forEach(tn => {
+        DICT_REGEX.lastIndex = 0;
+        if (!DICT_REGEX.test(tn.nodeValue)) return;
+        DICT_REGEX.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let last = 0, match;
+        while ((match = DICT_REGEX.exec(tn.nodeValue)) !== null) {
+          if (match.index > last) frag.appendChild(document.createTextNode(tn.nodeValue.slice(last, match.index)));
+          const span = document.createElement("span");
+          span.className = "dict-word";
+          span.dataset.word = trLower(match[0]);
+          span.textContent = match[0];
+          frag.appendChild(span);
+          last = DICT_REGEX.lastIndex;
+        }
+        if (last < tn.nodeValue.length) frag.appendChild(document.createTextNode(tn.nodeValue.slice(last)));
+        tn.parentNode.replaceChild(frag, tn);
+      });
+
+      return temp.innerHTML;
+    }
+
+    /* =====================================================================
+       9. ANA SAYFA RENDER & İLERLEME
+       ===================================================================== */
+    function updateProgressUI() {
+      const total = CHAPTERS.length;
+      const done = state.completedIds.length;
+      const pct = Math.round((done / total) * 100);
+      const circumference = 2 * Math.PI * 26;
+      const offset = circumference * (1 - pct / 100);
+
+      document.getElementById("progressRingVal").style.strokeDashoffset = offset.toFixed(2);
+      document.getElementById("progressRingText").textContent = pct + "%";
+      document.getElementById("heroProgressSub").textContent = `${done} / ${total} bölüm tamamlandı`;
+      document.getElementById("settingsProgressSummary").textContent =
+        `${done} / ${total} bölüm tamamlandı. İlerlemeniz ve tercihleriniz bu cihazda saklanır.`;
+
+      const remainingMin = CHAPTER_PLAIN
+        .filter(item => !state.completedIds.includes(item.ch.id))
+        .reduce((sum, item) => sum + item.minutes, 0);
+      document.getElementById("statChapters").textContent = `${total} Bölüm`;
+      document.getElementById("statReadTime").textContent = remainingMin > 0 ? `${remainingMin} dk` : "Bitti ✓";
+      document.getElementById("statDictCount").textContent = String(SORTED_DICT_ENTRIES.length);
+
+      const lastCh = CHAPTERS.find(c => c.id === state.lastChapterId) || CHAPTERS[0];
+      const hasStarted = done > 0 || state.lastChapterId !== CHAPTERS[0].id || (state.scrollPositions[lastCh.id] || 0) > 0.04;
+      document.getElementById("continueEyebrow").textContent = hasStarted ? "Kaldığın Yerden Devam Et" : "Okumaya Başla";
+      document.getElementById("continueTitle").textContent = `${lastCh.num}. ${lastCh.title}`;
+    }
+
+    function renderHome() {
+      updateProgressUI();
+      document.getElementById("chaptersGrid").innerHTML = CHAPTERS.map(ch => {
+        const isDone = state.completedIds.includes(ch.id);
+        const ratio = isDone ? 1 : (state.scrollPositions[ch.id] || 0);
+        const pct = Math.round(ratio * 100);
+        const pills = ch.subLinks.length
+          ? `<div class="sub-pills">${ch.subLinks.map(s => `<button type="button" class="sub-pill" data-ch="${ch.id}" data-anchor="${s.id}">${s.label}</button>`).join("")}</div>`
+          : "";
+        const progressHtml = (pct > 3 && !isDone)
+          ? `<div class="mini-progress-track" title="%${pct} okundu"><div class="mini-progress-fill" style="width:${pct}%"></div></div>`
+          : "";
+        return `
+          <article class="chapter-card" data-open-ch="${ch.id}" role="button" tabindex="0">
+            <div class="chapter-card-top">
+              <div class="chapter-num">${ch.num}</div>
+              <div class="badge-group">
+                ${isDone ? `<span class="done-badge">✓ Okundu</span>` : (pct > 3 ? `<span class="page-badge">%${pct}</span>` : "")}
+                <span class="page-badge">${ch.pageRange}</span>
+              </div>
+            </div>
+            <h3>${ch.title}</h3>
+            <p>${ch.subtitle}</p>
+            ${pills}
+            ${progressHtml}
+            <div class="chapter-card-footer">
+              <span>${ch.readTime}</span>
+              <span class="read-link">${pct > 3 && !isDone ? "Devam Et" : "Oku"} →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =====================================================================
+       10. SEKMELER (ANA SAYFA / ARA / LÜGAT / AYARLAR)
+       ===================================================================== */
+    const TAB_META = {
+      home:     { title: "Onuncu Söz", sub: "Haşir Bahsi • Envar Neşriyat" },
+      search:   { title: "Ara", sub: "Başlık, metin ve lügat araması" },
+      glossary: { title: "Mini Lügat", sub: `${SORTED_DICT_ENTRIES.length} kelime ve anlamı` },
+      settings: { title: "Ayarlar", sub: "Görünüm, tipografi ve veri" }
+    };
+
+    function switchTab(tab, pushHistory = false) {
+      if (!TAB_META[tab]) tab = "home";
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["home", "search", "glossary", "settings"].forEach(id => {
+        const el = document.getElementById("tab-" + id);
+        if (id === tab) {
+          el.classList.remove("hidden");
+          el.classList.remove("animate-in");
+          void el.offsetWidth;
+          el.classList.add("animate-in");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+      document.getElementById("shellTopTitle").textContent = TAB_META[tab].title;
+      document.getElementById("shellTopSub").textContent = TAB_META[tab].sub;
+
+      if (tab === "home") renderHome();
+      if (tab === "search") renderGlobalSearch();
+      if (tab === "glossary") renderTabGlossary();
+      window.scrollTo({ top: 0 });
+
+      if (pushHistory) {
+        try { history.replaceState({ view: "shell", tab }, "", "#tab-" + tab); } catch (_) {}
+      }
+    }
+
+    /* =====================================================================
+       11. TAM METİN ARAMA (BAŞLIK + METİN + LÜGAT)
+       ===================================================================== */
+    function highlightMatch(text, query) {
+      if (!query) return escapeHtml(text);
+      const qEsc = escapeRegex(query).replace(/[iİıI]/g, ch =>
+        (ch === "i" || ch === "İ") ? "[iİ]" : "[ıI]"
+      );
+      const re = new RegExp(`(${qEsc})`, "gi");
+      return escapeHtml(text).replace(re, "<mark>$1</mark>");
+    }
+
+    function renderGlobalSearch() {
+      const qRaw = document.getElementById("globalSearchInput").value.trim();
+      const q = trLower(qRaw);
+      document.getElementById("globalSearchClear").classList.toggle("hidden", !qRaw);
+      const container = document.getElementById("globalSearchResults");
+
+      if (!q) {
+        const suggestions = ["haşir", "suret", "hakikat", "mahkeme", "S:52", "İbn-i Sina", "temsil", "rahmet"];
+        container.innerHTML = `
+          <div style="padding: 12px 2px;">
+            <div style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px;">Hızlı aramalar</div>
+            <div class="suggest-grid">
+              ${suggestions.map(s => `<button class="suggest-chip" data-suggest="${s}">${s}</button>`).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const chapterHits = (searchFilter === "all" || searchFilter === "chapters")
+        ? CHAPTERS.filter(ch =>
+            trLower(ch.title).includes(q) ||
+            trLower(ch.subtitle).includes(q) ||
+            trLower(ch.pageRange).includes(q) ||
+            ch.subLinks.some(s => trLower(s.label).includes(q))
+          )
+        : [];
+
+      const contentHits = (searchFilter === "all" || searchFilter === "content")
+        ? CHAPTER_PLAIN.filter(item => item.textLower.includes(q)).map(item => {
+            const idx = item.textLower.indexOf(q);
+            const start = Math.max(0, idx - 46);
+            const end = Math.min(item.text.length, idx + q.length + 74);
+            const snippet = (start > 0 ? "…" : "") + item.text.slice(start, end) + (end < item.text.length ? "…" : "");
+            return { ch: item.ch, snippet };
+          })
+        : [];
+
+      const dictHits = (searchFilter === "all" || searchFilter === "dict")
+        ? SORTED_DICT_ENTRIES.filter(([w, m]) => trLower(w).includes(q) || trLower(m).includes(q)).slice(0, 30)
+        : [];
+
+      if (!chapterHits.length && !contentHits.length && !dictHits.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>Sonuç bulunamadı</strong>
+            "${escapeHtml(qRaw)}" ile eşleşen bölüm, metin veya lügat kaydı yok.
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      if (chapterHits.length) {
+        html += `<div class="search-group-label"><span>Bölümler</span><span>${chapterHits.length}</span></div>`;
+        html += chapterHits.map(ch => `
+          <button class="search-result-card" data-open-ch="${ch.id}">
+            <div class="search-result-meta"><span>Bölüm ${ch.num}</span><span>${escapeHtml(ch.pageRange)}</span></div>
+            <div class="search-result-title">${highlightMatch(ch.title, qRaw)}</div>
+            <div class="search-result-snippet">${highlightMatch(ch.subtitle, qRaw)}</div>
+          </button>
+        `).join("");
+      }
+
+      if (contentHits.length) {
+        html += `<div class="search-group-label"><span>Metin İçi Eşleşmeler</span><span>${contentHits.length}</span></div>`;
+        html += contentHits.map(h => `
+          <button class="search-result-card" data-open-ch="${h.ch.id}" data-search-term="${escapeHtml(qRaw)}">
+            <div class="search-result-meta"><span>${h.ch.num}. ${escapeHtml(h.ch.title)}</span><span>${escapeHtml(h.ch.pageRange)}</span></div>
+            <div class="search-result-snippet">${highlightMatch(h.snippet, qRaw)}</div>
+          </button>
+        `).join("");
+      }
+
+      if (dictHits.length) {
+        html += `<div class="search-group-label"><span>Lügat</span><span>${dictHits.length}</span></div>`;
+        html += dictHits.map(([w, m]) => `
+          <button class="search-result-card" data-copy-word="${escapeHtml(w)}">
+            <div class="search-result-meta"><span>Kelime</span><span>Kopyalamak için dokun</span></div>
+            <div class="search-result-title" style="color: var(--accent);">${highlightMatch(trCap(w), qRaw)}</div>
+            <div class="search-result-snippet">${highlightMatch(m, qRaw)}</div>
+          </button>
+        `).join("");
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =====================================================================
+       12. LÜGAT (HEM SEKME HEM OKUYUCU SHEET)
+       ===================================================================== */
+    const LETTERS = ["Tümü", ...Array.from(new Set(SORTED_DICT_ENTRIES.map(([w]) => w.charAt(0).toLocaleUpperCase("tr"))))];
+
+    function buildLetterStrip() {
+      const strip = document.getElementById("letterFilterStrip");
+      strip.innerHTML = LETTERS.map(l =>
+        `<button class="letter-chip ${l === activeLetter ? "active" : ""}" data-letter="${l}">${l}</button>`
+      ).join("");
+    }
+
+    function renderGlossaryInto(containerEl, filterText, useLetters = false) {
+      const q = trLower(filterText.trim());
+      const entries = SORTED_DICT_ENTRIES.filter(([w, m]) => {
+        if (useLetters && activeLetter !== "Tümü" && !q) {
+          if (w.charAt(0).toLocaleUpperCase("tr") !== activeLetter) return false;
+        }
+        if (!q) return true;
+        return trLower(w).includes(q) || trLower(m).includes(q);
+      });
+
+      if (!entries.length) {
+        containerEl.innerHTML = `<div class="empty-state"><strong>Kelime bulunamadı</strong>Farklı bir arama terimi deneyin.</div>`;
+        return entries.length;
+      }
+
+      let lastL = "";
+      containerEl.innerHTML = entries.map(([w, m]) => {
+        const letter = w.charAt(0).toLocaleUpperCase("tr");
+        let hdr = "";
+        if (!q && letter !== lastL) {
+          lastL = letter;
+          hdr = `<div class="glossary-letter-hdr">${letter}</div>`;
+        }
+        return `${hdr}
+          <button class="glossary-item" data-copy-word="${escapeHtml(w)}">
+            <div>
+              <div class="glossary-item-word">${escapeHtml(trCap(w))}</div>
+              <div class="glossary-item-def">${escapeHtml(m)}</div>
+            </div>
+            <span class="glossary-copy-icon" aria-hidden="true">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            </span>
+          </button>`;
+      }).join("");
+      return entries.length;
+    }
+
+    function renderTabGlossary() {
+      const val = document.getElementById("tabGlossaryInput").value;
+      document.getElementById("tabGlossaryClear").classList.toggle("hidden", !val);
+      renderGlossaryInto(document.getElementById("tabGlossaryList"), val, true);
+    }
+
+    function renderSheetGlossary() {
+      const val = document.getElementById("sheetGlossaryInput").value;
+      document.getElementById("sheetGlossaryClear").classList.toggle("hidden", !val);
+      const count = renderGlossaryInto(document.getElementById("sheetGlossaryList"), val, false);
+      document.getElementById("sheetGlossaryCount").textContent = `${count} kelime`;
+    }
+
+    /* =====================================================================
+       13. OKUMA EKRANI (READER) & OTOMATİK GİZLEME & KAYDIRMA HAFIZASI
+       ===================================================================== */
+    function setChromeHidden(hidden) {
+      chromeHidden = hidden;
+      readerTopbar.classList.toggle("chrome-hidden", hidden);
+      readerBottombar.classList.toggle("chrome-hidden", hidden);
+    }
+
+    function renderToc() {
+      document.getElementById("tocList").innerHTML = CHAPTERS.map(ch => {
+        const isActive = ch.id === currentChapterId;
+        const isDone = state.completedIds.includes(ch.id);
+        return `
+          <button class="toc-item ${isActive ? "active" : ""}" data-toc-ch="${ch.id}">
+            <div class="toc-item-left">
+              <span class="chapter-num" style="width:28px;height:28px;font-size:12px;">${ch.num}</span>
+              <div style="min-width:0;">
+                <div class="toc-item-title">${ch.title}</div>
+                <div class="toc-item-sub">${ch.pageRange} • ${ch.readTime}</div>
+              </div>
+            </div>
+            ${isDone ? `<span class="done-badge">✓</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateReaderCompletionUI() {
+      const isDone = state.completedIds.includes(currentChapterId);
+      document.getElementById("readerMetaDone").classList.toggle("hidden", !isDone);
+      const markBtn = document.getElementById("markCompleteBtn");
+      markBtn.textContent = isDone ? "✓ Okundu Olarak İşaretlendi" : "Okundu Olarak İşaretle";
+      markBtn.classList.toggle("done", isDone);
+
+      const topBtn = document.getElementById("topMarkDoneBtn");
+      topBtn.classList.toggle("active", isDone);
+      topBtn.setAttribute("aria-pressed", String(isDone));
+    }
+
+    function setupHeadingObserver(ch) {
+      if (headingObserver) { headingObserver.disconnect(); headingObserver = null; }
+      if (!ch.subLinks.length || !("IntersectionObserver" in window)) return;
+      const strip = document.getElementById("subNavStrip");
+      const headings = ch.subLinks.map(s => document.getElementById(s.id)).filter(Boolean);
+      if (!headings.length) return;
+
+      headingObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible.length) return;
+        const id = visible[0].target.id;
+        strip.querySelectorAll(".sub-nav-btn").forEach(btn => {
+          const isMatch = btn.dataset.jump === id;
+          btn.classList.toggle("active", isMatch);
+          if (isMatch) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+        });
+      }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
+
+      headings.forEach(h => headingObserver.observe(h));
+    }
+
+    function openChapter(chapterId, opts = {}) {
+      const { anchorId = null, searchTerm = null, pushHistory = true, skipResume = false } = opts;
+      const idx = CHAPTERS.findIndex(c => c.id === chapterId);
+      const ch = CHAPTERS[idx >= 0 ? idx : 0];
+      currentChapterId = ch.id;
+      currentView = "reader";
+      state.lastChapterId = ch.id;
+      saveState();
+
+      closeSheet();
+      appShell.classList.add("hidden");
+      readerView.classList.remove("hidden");
+      setChromeHidden(false);
+      lastScrollY = 0;
+
+      document.getElementById("readerTopTitle").textContent = ch.title;
+      document.getElementById("readerTopMeta").textContent = `${ch.pageRange} • %0`;
+      document.getElementById("readerMetaPage").textContent = `Orijinal: ${ch.pageRange}`;
+      document.getElementById("readerMetaTime").textContent = ch.readTime;
+      document.getElementById("readerTitle").textContent = ch.title;
+      document.getElementById("readerSubtitle").textContent = ch.subtitle;
+      updateReaderCompletionUI();
+
+      // Alt başlık çubuğu
+      const subWrap = document.getElementById("subNavWrap");
+      const subStrip = document.getElementById("subNavStrip");
+      if (ch.subLinks.length) {
+        subWrap.classList.remove("hidden");
+        subStrip.innerHTML = ch.subLinks.map((s, i) =>
+          `<button class="sub-nav-btn ${i === 0 ? "active" : ""}" data-jump="${s.id}">${s.label}</button>`
+        ).join("");
+      } else {
+        subWrap.classList.add("hidden");
+        subStrip.innerHTML = "";
+      }
+
+      readingBody.innerHTML = highlightDictionaryWords(ch.content);
+      renderToc();
+
+      // Önceki / Sonraki
+      const hasPrev = idx > 0;
+      const hasNext = idx < CHAPTERS.length - 1;
+      const prevCard = document.getElementById("prevChapterBtn");
+      const nextCard = document.getElementById("nextChapterBtn");
+      const rPrev = document.getElementById("rbarPrevBtn");
+      const rNext = document.getElementById("rbarNextBtn");
+
+      prevCard.disabled = !hasPrev;
+      rPrev.disabled = !hasPrev;
+      document.getElementById("prevChapterTitle").textContent = hasPrev ? CHAPTERS[idx - 1].title : "İlk bölüm";
+      prevCard.onclick = hasPrev ? () => openChapter(CHAPTERS[idx - 1].id, { skipResume: true }) : null;
+      rPrev.onclick = hasPrev ? () => openChapter(CHAPTERS[idx - 1].id, { skipResume: true }) : null;
+
+      nextCard.disabled = !hasNext;
+      rNext.disabled = !hasNext;
+      document.getElementById("nextChapterTitle").textContent = hasNext ? CHAPTERS[idx + 1].title : "Son bölüm";
+      nextCard.onclick = hasNext ? () => openChapter(CHAPTERS[idx + 1].id, { skipResume: true }) : null;
+      rNext.onclick = hasNext ? () => openChapter(CHAPTERS[idx + 1].id, { skipResume: true }) : null;
+
+      // Scroll konumlandırma
+      readerMain.classList.remove("animate-in");
+      void readerMain.offsetWidth;
+      readerMain.classList.add("animate-in");
+
+      if (anchorId) {
+        window.scrollTo({ top: 0 });
+        setTimeout(() => {
+          const el = document.getElementById(anchorId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 70);
+      } else if (searchTerm) {
+        window.scrollTo({ top: 0 });
+        setTimeout(() => scrollToSearchTerm(searchTerm), 80);
+      } else if (!skipResume && (state.scrollPositions[ch.id] || 0) > 0.08 && (state.scrollPositions[ch.id] || 0) < 0.96) {
+        requestAnimationFrame(() => {
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const targetY = Math.round(maxScroll * state.scrollPositions[ch.id]);
+          window.scrollTo({ top: targetY });
+          lastScrollY = targetY;
+          updateScrollProgress();
+          showToast("Kaldığınız yere dönüldü", "Başa Dön", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 3600);
+        });
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+
+      setupHeadingObserver(ch);
+      updateScrollProgress();
+
+      if (pushHistory) {
+        try { history.pushState({ view: "reader", chapterId: ch.id }, "", "#" + ch.id); } catch (_) {}
+      }
+    }
+
+    function scrollToSearchTerm(term) {
+      const q = trLower(term);
+      const walker = document.createTreeWalker(readingBody, NodeFilter.SHOW_TEXT, null, false);
+      let n;
+      while ((n = walker.nextNode())) {
+        const idx = trLower(n.nodeValue).indexOf(q);
+        if (idx >= 0) {
+          const range = document.createRange();
+          range.setStart(n, idx);
+          range.setEnd(n, idx + term.length);
+          const mark = document.createElement("mark");
+          mark.className = "search-flash";
+          try {
+            range.surroundContents(mark);
+            mark.scrollIntoView({ behavior: "smooth", block: "center" });
+          } catch (_) {
+            if (n.parentElement) n.parentElement.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          break;
+        }
+      }
+    }
+
+    function backToShell(pushHistory = true) {
+      clearTimeout(saveScrollTimer);
+      if (headingObserver) { headingObserver.disconnect(); headingObserver = null; }
+      closeSheet();
+      currentView = "shell";
+      readerView.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      setChromeHidden(false);
+      if (activeTab === "home") renderHome();
+      window.scrollTo({ top: 0 });
+      if (pushHistory) {
+        try { history.pushState({ view: "shell", tab: activeTab }, "", "#tab-" + activeTab); } catch (_) {}
+      }
+    }
+
+    function toggleCurrentComplete() {
+      const i = state.completedIds.indexOf(currentChapterId);
+      let msg;
+      if (i >= 0) {
+        state.completedIds.splice(i, 1);
+        msg = "Okundu işareti kaldırıldı";
+      } else {
+        state.completedIds.push(currentChapterId);
+        state.scrollPositions[currentChapterId] = 1;
+        msg = "Bölüm okundu ✓";
+      }
+      saveState();
+      updateReaderCompletionUI();
+      renderToc();
+      showToast(msg);
+    }
+
+    function updateScrollProgress() {
+      if (currentView !== "reader") return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      const pct = Math.round(ratio * 100);
+      const ch = CHAPTERS.find(c => c.id === currentChapterId);
+
+      document.getElementById("readerProgressFill").style.width = pct + "%";
+      document.getElementById("readerTopMeta").textContent = `${ch ? ch.pageRange : ""} • %${pct}`;
+
+      // Otomatik araç çubuğu gizleme
+      if (state.autoHideChrome && !activeSheet) {
+        const delta = y - lastScrollY;
+        if (y < 70 || ratio > 0.96) {
+          setChromeHidden(false);
+        } else if (delta > 12 && !chromeHidden) {
+          setChromeHidden(true);
+        } else if (delta < -10 && chromeHidden) {
+          setChromeHidden(false);
+        }
+      }
+      lastScrollY = Math.max(0, y);
+
+      // Bölüm içi konumu throttled kaydet
+      clearTimeout(saveScrollTimer);
+      saveScrollTimer = setTimeout(() => {
+        if (!state.completedIds.includes(currentChapterId)) {
+          state.scrollPositions[currentChapterId] = Number(ratio.toFixed(3));
+          saveState();
+        }
+      }, 280);
+    }
+
+    /* =====================================================================
+       14. MOBİL BOTTOM SHEET YÖNETİMİ + AŞAĞI KAYDIRARAK KAPATMA
+       ===================================================================== */
+    function openSheet(sheetId, focusInputId = null) {
+      if (activeSheet && activeSheet.id === sheetId) return;
+      closeSheet(false);
+      const el = document.getElementById(sheetId);
+      if (!el) return;
+      activeSheet = el;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      el.style.transform = "";
+      el.classList.add("open");
+      document.body.classList.add("no-scroll");
+      if (currentView === "reader") setChromeHidden(false);
+      if (focusInputId) {
+        setTimeout(() => {
+          const inp = document.getElementById(focusInputId);
+          if (inp) inp.focus();
+        }, 260);
+      }
+    }
+
+    function closeSheet(clearSelection = true) {
+      if (activeSheet) {
+        activeSheet.classList.remove("open");
+        activeSheet.style.transform = "";
+        activeSheet = null;
+      }
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+      if (clearSelection) {
+        readingBody.querySelectorAll(".dict-word.selected").forEach(w => w.classList.remove("selected"));
+      }
+    }
+
+    // Sheet drag-down-to-close jesti
+    document.querySelectorAll(".sheet").forEach(sheet => {
+      const handle = sheet.querySelector(".sheet-handle-zone");
+      if (!handle) return;
+      let startY = 0, curY = 0, dragging = false;
+
+      handle.addEventListener("touchstart", e => {
+        if (!e.touches.length) return;
+        startY = e.touches[0].clientY;
+        curY = 0;
+        dragging = true;
+        sheet.style.transition = "none";
+      }, { passive: true });
+
+      handle.addEventListener("touchmove", e => {
+        if (!dragging || !e.touches.length) return;
+        curY = Math.max(0, e.touches[0].clientY - startY);
+        sheet.style.transform = `translateY(${curY}px)`;
+      }, { passive: true });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        sheet.style.transition = "";
+        if (curY > 95) {
+          closeSheet();
+        } else {
+          sheet.style.transform = "";
+        }
+      };
+      handle.addEventListener("touchend", endDrag);
+      handle.addEventListener("touchcancel", endDrag);
+    });
+
+    /* =====================================================================
+       15. YATAY KAYDIRMA İLE BÖLÜM DEĞİŞTİRME (READER)
+       ===================================================================== */
+    let swipeStartX = 0, swipeStartY = 0, swipeTracking = false;
+
+    readerMain.addEventListener("touchstart", e => {
+      if (!state.swipeNav || activeSheet || e.touches.length !== 1) return;
+      if (e.target.closest(".sub-nav-wrap")) return;
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+      swipeTracking = true;
+    }, { passive: true });
+
+    readerMain.addEventListener("touchend", e => {
+      if (!swipeTracking || !state.swipeNav || !e.changedTouches.length) return;
+      swipeTracking = false;
+      const sel = window.getSelection ? window.getSelection().toString() : "";
+      if (sel && sel.length > 0) return;
+
+      const dx = e.changedTouches[0].clientX - swipeStartX;
+      const dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) < 90 || Math.abs(dx) < Math.abs(dy) * 1.9) return;
+
+      const idx = CHAPTERS.findIndex(c => c.id === currentChapterId);
+      if (dx < 0 && idx < CHAPTERS.length - 1) {
+        openChapter(CHAPTERS[idx + 1].id, { skipResume: true });
+      } else if (dx > 0 && idx > 0) {
+        openChapter(CHAPTERS[idx - 1].id, { skipResume: true });
+      }
+    }, { passive: true });
+
+    /* =====================================================================
+       16. OLAY DİNLEYİCİLERİ
+       ===================================================================== */
+    // Sekme çubuğu
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab, true));
+    });
+
+    // Hızlı tema butonu (Header)
+    document.getElementById("quickThemeBtn").addEventListener("click", () => {
+      const idx = THEMES.findIndex(t => t.id === state.theme);
+      setTheme(THEMES[(idx + 1) % THEMES.length].id, true);
+    });
+
+    // Devam et butonu
+    document.getElementById("continueBtn").addEventListener("click", () => {
+      openChapter(state.lastChapterId);
+    });
+
+    // Bölüm kartları & alt başlık hapları
+    document.getElementById("chaptersGrid").addEventListener("click", e => {
+      const pill = e.target.closest(".sub-pill");
+      if (pill) {
+        e.stopPropagation();
+        openChapter(pill.dataset.ch, { anchorId: pill.dataset.anchor });
+        return;
+      }
+      const card = e.target.closest(".chapter-card");
+      if (card) openChapter(card.dataset.openCh);
+    });
+    document.getElementById("chaptersGrid").addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest(".sub-pill")) return;
+      const card = e.target.closest(".chapter-card");
+      if (card) {
+        e.preventDefault();
+        openChapter(card.dataset.openCh);
+      }
+    });
+
+    // Arama sekmesi
+    document.getElementById("globalSearchInput").addEventListener("input", renderGlobalSearch);
+    document.getElementById("globalSearchClear").addEventListener("click", () => {
+      const inp = document.getElementById("globalSearchInput");
+      inp.value = "";
+      renderGlobalSearch();
+      inp.focus();
+    });
+    document.getElementById("searchFilterStrip").addEventListener("click", e => {
+      const chip = e.target.closest(".filter-chip");
+      if (!chip) return;
+      searchFilter = chip.dataset.sfilter;
+      document.querySelectorAll("#searchFilterStrip .filter-chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderGlobalSearch();
+    });
+    document.getElementById("globalSearchResults").addEventListener("click", e => {
+      const sug = e.target.closest("[data-suggest]");
+      if (sug) {
+        document.getElementById("globalSearchInput").value = sug.dataset.suggest;
+        renderGlobalSearch();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy-word]");
+      if (copyBtn) {
+        const entry = DICT_MAP.get(trLower(copyBtn.dataset.copyWord));
+        if (entry) copyText(`${trCap(entry.key)}: ${entry.meaning}`, `"${trCap(entry.key)}" kopyalandı`);
+        return;
+      }
+      const card = e.target.closest("[data-open-ch]");
+      if (card) {
+        openChapter(card.dataset.openCh, { searchTerm: card.dataset.searchTerm || null, skipResume: !!card.dataset.searchTerm });
+      }
+    });
+
+    // Lügat sekmesi
+    document.getElementById("tabGlossaryInput").addEventListener("input", renderTabGlossary);
+    document.getElementById("tabGlossaryClear").addEventListener("click", () => {
+      const inp = document.getElementById("tabGlossaryInput");
+      inp.value = "";
+      renderTabGlossary();
+      inp.focus();
+    });
+    document.getElementById("letterFilterStrip").addEventListener("click", e => {
+      const chip = e.target.closest(".letter-chip");
+      if (!chip) return;
+      activeLetter = chip.dataset.letter;
+      document.querySelectorAll("#letterFilterStrip .letter-chip").forEach(c => c.classList.toggle("active", c === chip));
+      renderTabGlossary();
+    });
+    document.getElementById("tabGlossaryList").addEventListener("click", e => {
+      const item = e.target.closest("[data-copy-word]");
+      if (!item) return;
+      const entry = DICT_MAP.get(trLower(item.dataset.copyWord));
+      if (entry) copyText(`${trCap(entry.key)}: ${entry.meaning}`, `"${trCap(entry.key)}" kopyalandı`);
+    });
+
+    // Okuyucu içi kontroller
+    document.getElementById("backToHomeBtn").addEventListener("click", () => backToShell(true));
+    document.getElementById("topMarkDoneBtn").addEventListener("click", toggleCurrentComplete);
+    document.getElementById("markCompleteBtn").addEventListener("click", toggleCurrentComplete);
+
+    document.getElementById("rbarTocBtn").addEventListener("click", () => {
+      renderToc();
+      openSheet("tocSheet");
+    });
+    document.getElementById("rbarGlossaryBtn").addEventListener("click", () => {
+      renderSheetGlossary();
+      openSheet("glossarySheet");
+    });
+    document.getElementById("rbarAaBtn").addEventListener("click", () => openSheet("aaSheet"));
+
+    document.getElementById("tocList").addEventListener("click", e => {
+      const item = e.target.closest("[data-toc-ch]");
+      if (item) openChapter(item.dataset.tocCh);
+    });
+
+    document.getElementById("sheetGlossaryInput").addEventListener("input", renderSheetGlossary);
+    document.getElementById("sheetGlossaryClear").addEventListener("click", () => {
+      const inp = document.getElementById("sheetGlossaryInput");
+      inp.value = "";
+      renderSheetGlossary();
+      inp.focus();
+    });
+    document.getElementById("sheetGlossaryList").addEventListener("click", e => {
+      const item = e.target.closest("[data-copy-word]");
+      if (!item) return;
+      const entry = DICT_MAP.get(trLower(item.dataset.copyWord));
+      if (entry) copyText(`${trCap(entry.key)}: ${entry.meaning}`, `"${trCap(entry.key)}" kopyalandı`);
+    });
+
+    // Alt başlık atlama
+    document.getElementById("subNavStrip").addEventListener("click", e => {
+      const btn = e.target.closest(".sub-nav-btn");
+      if (!btn) return;
+      const el = document.getElementById(btn.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Metin içi dokunma: Lügat kelimesi ise kelime kartını aç; boş alansa araç çubuğunu aç/kapat
+    readingBody.addEventListener("click", e => {
+      const wordEl = e.target.closest(".dict-word");
+      if (state.dictEnabled && wordEl) {
+        const entry = DICT_MAP.get(wordEl.dataset.word);
+        if (entry) {
+          readingBody.querySelectorAll(".dict-word.selected").forEach(w => w.classList.remove("selected"));
+          wordEl.classList.add("selected");
+          activeWordKey = entry.key;
+          document.getElementById("wordSheetTitle").textContent = trCap(entry.key);
+          document.getElementById("wordSheetMeaning").textContent = entry.meaning;
+          openSheet("wordSheet");
+          return;
+        }
+      }
+      if (state.autoHideChrome && !activeSheet) {
+        const sel = window.getSelection ? window.getSelection().toString() : "";
+        if (!sel) setChromeHidden(!chromeHidden);
+      }
+    });
+
+    document.getElementById("wordCopyBtn").addEventListener("click", () => {
+      if (!activeWordKey) return;
+      const entry = DICT_MAP.get(trLower(activeWordKey));
+      if (entry) copyText(`${trCap(entry.key)}: ${entry.meaning}`, "Anlam kopyalandı");
+    });
+    document.getElementById("wordOpenDictBtn").addEventListener("click", () => {
+      const q = activeWordKey || "";
+      document.getElementById("sheetGlossaryInput").value = q;
+      renderSheetGlossary();
+      openSheet("glossarySheet");
+    });
+
+    // Sheet kapatma
+    overlay.addEventListener("click", () => closeSheet());
+    document.querySelectorAll("[data-close-sheet]").forEach(b => b.addEventListener("click", () => closeSheet()));
+
+    // Tema ve Tipografi ayarları (hem Ayarlar sekmesi hem Aa sheet)
+    document.addEventListener("click", e => {
+      const tBtn = e.target.closest("[data-set-theme]");
+      if (tBtn) setTheme(tBtn.dataset.setTheme);
+    });
+
+    function bindFontControls(prefix) {
+      document.getElementById(prefix + "FontFamilySeg").addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.fontFamily = btn.dataset.val;
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "LineHeightSeg").addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.lineHeight = btn.dataset.val;
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "AlignSeg").addEventListener("click", e => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.textAlign = btn.dataset.val;
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "FontDec").addEventListener("click", () => {
+        state.fontSize = Math.max(15, state.fontSize - 1);
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "FontInc").addEventListener("click", () => {
+        state.fontSize = Math.min(28, state.fontSize + 1);
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "FontSlider").addEventListener("input", e => {
+        state.fontSize = parseInt(e.target.value, 10) || 18;
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "DictSwitch").addEventListener("click", () => {
+        state.dictEnabled = !state.dictEnabled;
+        saveState(); applyPreferences();
+      });
+      document.getElementById(prefix + "AutoHideSwitch").addEventListener("click", () => {
+        state.autoHideChrome = !state.autoHideChrome;
+        saveState(); applyPreferences();
+      });
+    }
+    bindFontControls("settings");
+    bindFontControls("aa");
+
+    document.getElementById("settingsSwipeSwitch").addEventListener("click", () => {
+      state.swipeNav = !state.swipeNav;
+      saveState(); applyPreferences();
+    });
+
+    // Sıfırlama onayı
+    document.getElementById("openResetConfirmBtn").addEventListener("click", () => openSheet("confirmResetSheet"));
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      clearTimeout(saveScrollTimer);
+      state.completedIds = [];
+      state.scrollPositions = {};
+      state.lastChapterId = CHAPTERS[0].id;
+      saveState();
+      closeSheet();
+      renderHome();
+      showToast("Okuma ilerlemesi sıfırlandı");
+    });
+
+    // Scroll & Klavye & Android Geri Tuşu (popstate)
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && activeSheet) closeSheet();
+    });
+
+    window.addEventListener("popstate", () => {
+      if (activeSheet) {
+        closeSheet();
+        return;
+      }
+      const hash = (location.hash || "").replace(/^#/, "");
+      const ch = CHAPTERS.find(c => c.id === hash);
+      if (ch) {
+        openChapter(ch.id, { pushHistory: false });
+      } else if (hash.startsWith("tab-")) {
+        backToShell(false);
+        switchTab(hash.replace("tab-", ""), false);
+      } else {
+        backToShell(false);
+      }
+    });
+
+    /* =====================================================================
+       17. BAŞLAT
+       ===================================================================== */
+    buildThemeGrids();
+    buildLetterStrip();
+    applyPreferences();
+    renderHome();
+
+    const initHash = (location.hash || "").replace(/^#/, "");
+    const initChapter = CHAPTERS.find(c => c.id === initHash);
+    if (initChapter) {
+      openChapter(initChapter.id, { pushHistory: false });
+    } else if (initHash.startsWith("tab-")) {
+      switchTab(initHash.replace("tab-", ""), false);
+    } else {
+      try { history.replaceState({ view: "shell", tab: "home" }, "", "#tab-home"); } catch (_) {}
+    }
+
+    /* =====================================================================
+       18. PWA: SERVİCE WORKER, GÜNCELLEME BİLDİRİMİ & KURULUM İSTEMİ
+       ===================================================================== */
+    let deferredInstallPrompt = null;
+    const pwaInstallBtn = document.getElementById("pwaInstallBtn");
+    const pwaInstalledNote = document.getElementById("pwaInstalledNote");
+
+    const isStandalone = () =>
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+
+    if (isStandalone() && pwaInstalledNote) {
+      pwaInstalledNote.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (pwaInstallBtn && !isStandalone()) {
+        pwaInstallBtn.classList.remove("hidden");
+      }
+    });
+
+    if (pwaInstallBtn) {
+      pwaInstallBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          pwaInstallBtn.classList.add("hidden");
+          showToast("Uygulama kuruluyor…");
+        }
+        deferredInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      if (pwaInstallBtn) pwaInstallBtn.classList.add("hidden");
+      if (pwaInstalledNote) pwaInstalledNote.classList.remove("hidden");
+      showToast("Uygulama ana ekrana eklendi ✓");
+    });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          reg.addEventListener("updatefound", () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", () => {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                showToast("Yeni sürüm hazır", "Yenile", () => {
+                  newWorker.postMessage({ type: "SKIP_WAITING" });
+                }, 10000);
+              }
+            });
+          });
+        }).catch(() => {});
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (refreshing) return;
+          refreshing = true;
+          location.reload();
+        });
+      });
+    }
+  </script>
+</body>
+</html>
